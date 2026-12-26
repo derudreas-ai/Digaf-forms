@@ -208,6 +208,22 @@
       white-space: pre-wrap;
     }
 
+    /* Adjusted Page 1 signature block spacing */
+    .sig-block-p1 {
+      margin-top: 26px;
+      padding-top: 6px;
+    }
+
+    .sig-block-p1 p {
+      margin: 0 0 12px;
+      text-align: left;
+    }
+
+    .sig-line-p1 {
+      margin-top: 14px;
+      line-height: 2.1;
+    }
+
     .party-row {
       display: flex;
       justify-content: space-between;
@@ -508,8 +524,10 @@
           <p>ከማመልከቻው ጋር የቀረቡ ተያያዥ ማስረጃዎች ዝርዝር</p>
           <p>የታደሰ የቀበሌ መታወቂያ/መንጃ ፈቃድ/ፓስፖርት/ፋይዳ: <span id="v_id"></span></p>
           <p>ከላይ የተጠቀሰውን የብድር መጠን እና ያቀረብኩት የብድር ዋስትና ማስረጃ ትክክል መሆኑን እያረጋግጥኩ ባቀረብኩት የብድር ማስረጃ መሠረት የጠየኩት የብድር መጠን እንዲፈቀድልኝ እጠይቃለሁ፡፡</p>
-          <p style="margin-top:16px;">ከሰላምታ ጋር!!</p>
-          <p>ስም: <span id="v_borrower_sig1"></span> &nbsp;&nbsp;&nbsp;&nbsp; ፊርማ: ___________</p>
+          <div class="sig-block-p1">
+            <p>ከሰላምታ ጋር!!</p>
+            <p class="sig-line-p1">ስም: <span id="v_borrower_sig1"></span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ፊርማ: _____________________</p>
+          </div>
         </div>
         <div class="digaf-footer">
           <div class="digaf-footer-left">
