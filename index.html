@@ -171,6 +171,7 @@
 
     .word-page {
       width: 210mm;
+      height: 297mm;
       min-height: 297mm;
       background: #fff;
       border: 1px solid var(--digaf-border);
@@ -252,6 +253,7 @@
 
     .digaf-footer {
       width: 100%;
+      margin-top: auto;
       flex: 0 0 auto;
       background: linear-gradient(90deg, #693ec0 0%, #8457d8 52%, #a67eed 100%);
       border-top: 2px solid #d8c7fa;
@@ -301,7 +303,6 @@
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
-        overflow: visible !important;
       }
 
       .audit-bar, .toolbar, .panel {
@@ -315,7 +316,6 @@
         margin: 0 !important;
         padding: 0 !important;
         position: static !important;
-        overflow: visible !important;
       }
 
       .word-page.hidden {
@@ -323,73 +323,79 @@
       }
 
       .word-page:not(.hidden) {
-        display: block !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
         position: relative !important;
         width: 210mm !important;
+        height: 297mm !important;
         min-height: 297mm !important;
-        height: auto !important;
-        max-height: none !important;
+        max-height: 297mm !important;
         margin: 0 !important;
         border: none !important;
         box-shadow: none !important;
-        font-size: 10.4pt !important;
-        line-height: 1.36 !important;
-        overflow: visible !important;
-        break-inside: avoid-page !important;
+        font-size: 10.3pt !important;
+        line-height: 1.35 !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
         page-break-inside: avoid !important;
         break-after: page !important;
         page-break-after: always !important;
       }
 
-      .word-page:not(.hidden):last-child {
+      .word-page:not(.hidden):last-of-type {
         break-after: auto !important;
         page-break-after: auto !important;
       }
 
       .page-body {
+        flex: 1 1 auto !important;
         padding: 3mm 14mm 4mm 14mm !important;
       }
 
       .doc-heading {
-        font-size: 12.2pt !important;
+        font-size: 12pt !important;
         margin: 4px 0 4px !important;
       }
 
       p {
-        margin: 0 0 3.5px !important;
+        margin: 0 0 3.2px !important;
       }
 
       .sig-block-p1 {
-        margin-top: 14px !important;
+        margin-top: 12px !important;
         padding-top: 2px !important;
       }
 
       .sig-line-p1 {
-        margin-top: 8px !important;
-        line-height: 1.6 !important;
+        margin-top: 6px !important;
+        line-height: 1.55 !important;
       }
 
       .party-row {
-        margin: 8px 0 6px !important;
+        margin: 7px 0 5px !important;
         padding-top: 4px !important;
-        font-size: 10.4pt !important;
+        font-size: 10.2pt !important;
       }
 
       .party-col {
-        line-height: 1.45 !important;
+        line-height: 1.4 !important;
       }
 
       .witness-line {
-        margin: 5px 0 !important;
-        font-size: 10.4pt !important;
-        line-height: 1.45 !important;
+        margin: 4px 0 !important;
+        font-size: 10.2pt !important;
+        line-height: 1.4 !important;
       }
 
       .digaf-header {
+        flex: 0 0 auto !important;
         padding: 5px 14mm 3px 14mm !important;
       }
 
       .digaf-footer {
+        flex: 0 0 auto !important;
+        margin-top: auto !important;
         padding: 5px 14mm !important;
       }
     }
