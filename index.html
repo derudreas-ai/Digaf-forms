@@ -1,157 +1,68 @@
 import os
 
-src_file = "Digaf_One_Loan_App-v4.html"
-out_file = "Digaf_One_Loan_App-v5.html"
-
-with open(src_file, "r", encoding="utf-8") as f:
+with open("Digaf_One_Loan_App-v5.html", "r", encoding="utf-8") as f:
     html = f.read()
 
-# 1. Add a 4th tab button for the repayment calendar
-old_tabs = '''<div class="tabs no-print">
-  <button class="tab active" data-tab="entry">1. መረጃ ማስገቢያ</button>
-  <button class="tab" data-tab="calc">2. የብድር ስሌት</button>
-  <button class="tab" data-tab="docs">3. ማመልከቻ / ውል (A4)</button>
-</div>'''
+# 1. Support page-level classes on .word-page for A4 tuning (e.g., collateral page 4 & schedule pages)
+old_wrap = "function wrapWordPage(bodyHtml, branch, extraClass=''){\n  return `<section class=\"word-page ${extraClass}\">"
+if "function wrapWordPage(bodyHtml, branch){" in html:
+    html = html.replace(
+        "function wrapWordPage(bodyHtml, branch){",
+        "function wrapWordPage(bodyHtml, branch, extraClass=''){\n  return `<section class=\"word-page${extraClass?' '+extraClass:''}\">",
+        1
+    )
 
-new_tabs = '''<div class="tabs no-print">
-  <button class="tab active" data-tab="entry">1. መረጃ ማስገቢያ</button>
-  <button class="tab" data-tab="calc">2. የብድር ስሌት</button>
-  <button class="tab" data-tab="calendar">3. የክፍያ ቀን መቁጠሪያ</button>
-  <button class="tab" data-tab="docs">4. ማመልከቻ / ውል (A4)</button>
-</div>'''
+# 2. Add CSS tuning for collateral page 4 (page-collateral) and schedule pages (page-schedule)
+extra_css = """
+.word-page.page-collateral .page-body{padding:5mm 14mm 25mm 14mm}
+.word-page.page-collateral .verbatim-text{font-size:11.6pt;line-height:1.68}
+.word-page.page-schedule .page-body{padding:4.5mm 14mm 25mm 14mm}
+.word-page.page-schedule .sched-heading{font-size:13pt;margin:4px 0 8px}
+.word-page.page-schedule .doc-table{font-size:10.6pt;line-height:1.5}
+.word-page.page-schedule .doc-table td,.word-page.page-schedule .doc-table th{padding:4.5px 7px}
 
-assert old_tabs in html, "tabs block not found"
-html = html.replace(old_tabs, new_tabs, 1)
-
-# 2. Add calendar styles
-cal_css = '''
-.cal-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.cal-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
-.cal-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
-.cal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.cal-month{background:#fff;border:1px solid var(--digaf-border);border-top:3px solid var(--digaf-purple);border-radius:6px;padding:10px}
-.cal-month-title{font-weight:700;color:var(--digaf-purple-deep);font-size:13.5px;margin-bottom:6px;display:flex;justify-content:space-between}
-.cal-days-hdr,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:11px}
-.cal-days-hdr div{color:var(--muted);font-weight:700;padding:2px 0}
-.cal-day{padding:5px 2px;border-radius:4px;color:var(--ink);position:relative}
-.cal-day.empty{background:transparent}
-.cal-day.due{background:linear-gradient(135deg,var(--digaf-purple) 0%,var(--digaf-purple-deep) 100%);color:#fff;font-weight:700}
-.cal-day.grace{background:#efe8fb;color:var(--digaf-purple-deep);font-weight:700;border:1px solid var(--digaf-purple-soft)}
-.cal-day.final-due{background:#3b1d7a;color:#fff;font-weight:700;box-shadow:0 0 0 2px #cbb9ee}
-.cal-list{width:100%;border-collapse:collapse;font-size:12px;margin-top:14px;background:#fff}
-.cal-list th,.cal-list td{padding:6px 8px;border:1px solid var(--digaf-border);text-align:right}
-.cal-list th:first-child,.cal-list td:first-child,.cal-list th:nth-child(2),.cal-list td:nth-child(2){text-align:left}
-.cal-list th{background:#efe8fb;color:var(--digaf-purple-deep)}
-'''
-html = html.replace('</style>', cal_css + '</style>', 1)
-
-# 3. Add calendar section
-cal_section = '''<section id="calendar" class="tabpane hidden">
-<div class="panel">
-  <h2>የክፍያ ቀን መቁጠሪያ (Gregorian · እ.አ.አ)</h2>
-  <div class="cal-toolbar">
-    <div class="cal-legend">
-      <span><i class="cal-dot" style="background:#7d4fd0"></i>ወርሃዊ ክፍያ ቀን</span>
-      <span><i class="cal-dot" style="background:#efe8fb;border:1px solid #b694f0"></i>5 ቀን የማለፊያ ጊዜ (ቅጣት ከ6ኛ ቀን)</span>
-      <span><i class="cal-dot" style="background:#3b1d7a"></i>የመጨረሻ ክፍያ</span>
-    </div>
-    <div class="actions no-print" style="margin-top:0">
-      <button class="btn secondary" onclick="downloadICS()">.ics ቀን መቁጠሪያ አውርድ</button>
-      <button class="btn secondary" onclick="window.print()">ቀን መቁጠሪያ አትም</button>
-    </div>
-  </div>
-  <div id="calendarGrid" class="cal-grid"></div>
-  <div style="overflow-x:auto">
-    <table class="cal-list">
-      <thead><tr><th>ክፍያ #</th><th>የክፍያ ቀን (እ.አ.አ)</th><th>የቅጣት መጀመሪያ (+5 ቀን)</th><th>ዋና ብድር</th><th>ወለድ</th><th>ወርሃዊ ክፍያ</th><th>ቀሪ ብድር</th></tr></thead>
-      <tbody id="calendarTableBody"></tbody>
-    </table>
-  </div>
-</div>
-</section>
-'''
-
-html = html.replace('<section id="docs" class="tabpane hidden">', cal_section + '\n<section id="docs" class="tabpane hidden">', 1)
-
-# 4. Update JS to render calendar + ICS export
-cal_js = '''
-function parseStartUTC(){
-  const v=val('startdate');
-  const m=v.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
-  if(m)return new Date(Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3])));
-  const now=new Date();
-  return new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,now.getUTCDate()));
+@media print{
+  .word-page.page-collateral .page-body{padding:4mm 13mm 25mm 13mm!important}
+  .word-page.page-collateral .verbatim-text{font-size:11pt!important;line-height:1.58!important}
+  .word-page.page-schedule .page-body{padding:4mm 13mm 25mm 13mm!important}
+  .word-page.page-schedule .sched-heading{font-size:12.2pt!important;margin:3px 0 6px!important}
+  .word-page.page-schedule .doc-table{font-size:10pt!important;line-height:1.42!important}
+  .word-page.page-schedule .doc-table td,.word-page.page-schedule .doc-table th{padding:3.8px 6px!important}
 }
-function fmtUTC(d){
-  return `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')}/${d.getUTCFullYear()}`;
-}
-function isoUTC(d){
-  return `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,'0')}${String(d.getUTCDate()).padStart(2,'0')}`;
-}
-function renderCalendar(){
-  if(!result.rows||!result.rows.length)return;
-  const start=parseStartUTC();
-  const events=result.rows.map((row,idx)=>{
-    const due=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+idx,start.getUTCDate()));
-    const penaltyStart=new Date(Date.UTC(due.getUTCFullYear(),due.getUTCMonth(),due.getUTCDate()+6));
-    const graceEnd=new Date(Date.UTC(due.getUTCFullYear(),due.getUTCMonth(),due.getUTCDate()+5));
-    return {...row,due,penaltyStart,graceEnd,isFinal:idx===result.rows.length-1};
-  });
-  const byYM={};
-  events.forEach(ev=>{
-    const key=`${ev.due.getUTCFullYear()}-${String(ev.due.getUTCMonth()+1).padStart(2,'0')}`;
-    if(!byYM[key])byYM[key]={year:ev.due.getUTCFullYear(),month:ev.due.getUTCMonth(),items:[]};
-    byYM[key].items.push(ev);
-  });
-  const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  $('calendarGrid').innerHTML=Object.values(byYM).map(m=>{
-    const firstDow=new Date(Date.UTC(m.year,m.month,1)).getUTCDay();
-    const daysInMonth=new Date(Date.UTC(m.year,m.month+1,0)).getUTCDate();
-    const dueMap={},graceMap={},finalMap={};
-    m.items.forEach(it=>{
-      dueMap[it.due.getUTCDate()]=it;
-      if(it.isFinal)finalMap[it.due.getUTCDate()]=it;
-      for(let d=1;d<=5;d++){
-        const gd=new Date(Date.UTC(it.due.getUTCFullYear(),it.due.getUTCMonth(),it.due.getUTCDate()+d));
-        if(gd.getUTCFullYear()===m.year&&gd.getUTCMonth()===m.month)graceMap[gd.getUTCDate()]=it.i;
-      }
-    });
-    let cells='';
-    for(let e=0;e<firstDow;e++)cells+='<div class="cal-day empty"></div>';
-    for(let d=1;d<=daysInMonth;d++){
-      let cls='cal-day',title='';
-      if(finalMap[d]){cls+=' final-due';title=`የመጨረሻ ክፍያ #${finalMap[d].i}: ${money(finalMap[d].pay)} ብር`;}
-      else if(dueMap[d]){cls+=' due';title=`ክፍያ #${dueMap[d].i}: ${money(dueMap[d].pay)} ብር`;}
-      else if(graceMap[d]){cls+=' grace';title=`የማለፊያ ቀን (ክፍያ #${graceMap[d]})`;}
-      cells+=`<div class="${cls}" title="${title}">${d}</div>`;
+"""
+html = html.replace("</style>", extra_css + "</style>", 1)
+
+# 3. Tag collateral page 4 with 'page-collateral'
+old_p4_push = "pages.push(wrapWordPage(`<pre class=\"verbatim-text\">${esc(p4Text)}</pre>`,branch));"
+new_p4_push = "pages.push(wrapWordPage(`<pre class=\"verbatim-text\">${esc(p4Text)}</pre>`,branch,'page-collateral'));"
+assert old_p4_push in html, "p4 push not found"
+html = html.replace(old_p4_push, new_p4_push, 1)
+
+# 4. Tag schedule pages with 'page-schedule' and adjust perPage to ~24 rows so larger font/line-space fits cleanly on A4
+old_sched = """  if($('includeSchedule').checked){
+    const perPage=34;
+    for(let i=0;i<r.rows.length;i+=perPage){
+      const chunk=r.rows.slice(i,i+perPage);
+      const schedHtml=`<div class="sched-heading">የወርሃዊ ክፍያ ሰንጠረዥ ${r.rows.length>perPage?`(${Math.floor(i/perPage)+1})`:''}</div>
+      <table class="doc-table"><thead><tr><th>ወር</th><th>ዋና ብድር</th><th>ወለድ</th><th>ወርሃዊ ክፍያ</th><th>ቀሪ ብድር</th></tr></thead><tbody>${chunk.map(x=>`<tr><td>${x.i}</td><td>${money(x.principal)}</td><td>${money(x.interest)}</td><td>${money(x.pay)}</td><td>${money(x.balance)}</td></tr>`).join('')}</tbody></table>`;
+      pages.push(wrapWordPage(schedHtml,branch));
     }
-    return `<div class="cal-month"><div class="cal-month-title"><span>${monthNames[m.month]} ${m.year}</span><span>${m.items.length} ክፍያ</span></div><div class="cal-days-hdr">${dow.map(x=>`<div>${x}</div>`).join('')}</div><div class="cal-days">${cells}</div></div>`;
-  }).join('');
-  $('calendarTableBody').innerHTML=events.map(ev=>`<tr><td>${ev.i}</td><td>${fmtUTC(ev.due)}</td><td>${fmtUTC(ev.penaltyStart)}</td><td>${money(ev.principal)}</td><td>${money(ev.interest)}</td><td>${money(ev.pay)}</td><td>${money(ev.balance)}</td></tr>`).join('');
-}
-function downloadICS(){
-  if(!result.rows||!result.rows.length)return;
-  const start=parseStartUTC();
-  const borrower=val('name')||'ደንበኛ';
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Digaf Microcredit//Loan Desk//EN'];
-  result.rows.forEach((row,idx)=>{
-    const due=new Date(Date.UTC(start.getUTCFullYear(),start.getUTCMonth()+idx,start.getUTCDate()));
-    const next=new Date(Date.UTC(due.getUTCFullYear(),due.getUTCMonth(),due.getUTCDate()+1));
-    lines.push('BEGIN:VEVENT',`UID:digaf-loan-${idx+1}-${isoUTC(due)}@digaf.et`,`DTSTAMP:${isoUTC(new Date())}T000000Z`,`DTSTART;VALUE=DATE:${isoUTC(due)}`,`DTEND;VALUE=DATE:${isoUTC(next)}`,`SUMMARY:Digaf ክፍያ #${row.i} - ${borrower} (${money(row.pay)} ብር)`,'END:VEVENT');
-  });
-  lines.push('END:VCALENDAR');
-  const blob=new Blob([lines.join('\\r\\n')],{type:'text/calendar;charset=utf-8'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='digaf-repayment-calendar.ics';
-  a.click();
-}
-'''
+  }"""
 
-html = html.replace('  renderDocument();\n}', '  renderDocument();\n  renderCalendar();\n}', 1)
-html = html.replace('</body>', '<script>' + cal_js + '</script>\n</body>', 1)
+new_sched = """  if($('includeSchedule').checked){
+    const perPage=24;
+    for(let i=0;i<r.rows.length;i+=perPage){
+      const chunk=r.rows.slice(i,i+perPage);
+      const schedHtml=`<div class="sched-heading">የወርሃዊ ክፍያ ሰንጠረዥ ${r.rows.length>perPage?`(${Math.floor(i/perPage)+1})`:''}</div>
+      <table class="doc-table"><thead><tr><th>ወር</th><th>ዋና ብድር</th><th>ወለድ</th><th>ወርሃዊ ክፍያ</th><th>ቀሪ ብድር</th></tr></thead><tbody>${chunk.map(x=>`<tr><td>${x.i}</td><td>${money(x.principal)}</td><td>${money(x.interest)}</td><td>${money(x.pay)}</td><td>${money(x.balance)}</td></tr>`).join('')}</tbody></table>`;
+      pages.push(wrapWordPage(schedHtml,branch,'page-schedule'));
+    }
+  }"""
+assert old_sched in html, "sched block not found"
+html = html.replace(old_sched, new_sched, 1)
 
+out_file = "Digaf_One_Loan_App-v6.html"
 with open(out_file, "w", encoding="utf-8") as f:
     f.write(html)
+
 print("Saved", out_file, os.path.getsize(out_file))
