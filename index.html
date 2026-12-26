@@ -1,130 +1,8 @@
-html = """<!DOCTYPE html>
-<html lang="am">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digaf Micro Credit - Loan Forms</title>
-  <style>
-    :root {
-      --digaf-purple: #7b4fd4;
-      --digaf-lavender: #a67ef2;
-      --digaf-ink: #1b1824;
-      --digaf-muted: #5c566b;
-      --border: #cfc8df;
-    }
+with open("digaf-forms-v2.html", "r", encoding="utf-8") as f:
+    src = f.read()
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Noto Sans Ethiopic", "Abyssinica SIL", Arial, sans-serif;
-      background: #efeaf7;
-      color: var(--digaf-ink);
-    }
-
-    .toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      background: #241938;
-      color: #fff;
-    }
-
-    .toolbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .toolbar select,
-    .toolbar button {
-      padding: 7px 12px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: #372754;
-      color: #fff;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .toolbar button.primary {
-      background: var(--digaf-lavender);
-      color: #191029;
-      font-weight: 700;
-      border: none;
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 18px;
-      padding: 18px;
-      max-width: 1440px;
-      margin: 0 auto;
-    }
-
-    .panel {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      height: fit-content;
-      position: sticky;
-      top: 68px;
-    }
-
-    .panel h3 {
-      margin: 0 0 10px;
-      font-size: 14px;
-      color: var(--digaf-purple);
-    }
-
-    .field {
-      margin-bottom: 9px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--digaf-muted);
-      margin-bottom: 3px;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      padding: 6px 8px;
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      font-size: 13px;
-    }
-
-    .calc-box {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 7px;
-      background: #f6f2fc;
-      border: 1px solid #dfd5f5;
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
-
-    .pages {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      align-items: center;
-    }
-
-    /* Original A4 format preserved with increased, balanced font size */
-    .a4-page {
+# Keep original Word/A4 document page layout and size (210mm x 297mm, ~12pt/16px-equivalent fit, 20mm margins)
+old_css = """    .a4-page {
       width: 210mm;
       min-height: 297mm;
       background: #fff;
@@ -136,490 +14,76 @@ html = """<!DOCTYPE html>
       font-size: 14.5px;
       line-height: 1.55;
       overflow: hidden;
-    }
+    }"""
 
-    .a4-page.hidden {
-      display: none;
-    }
-
-    .inst-header {
+new_css = """    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(36, 25, 56, 0.12);
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      background: linear-gradient(90deg, #3c1f6e, var(--digaf-purple));
-      color: #fff;
-      user-select: none;
-    }
+      font-size: 12pt;
+      line-height: 1.5;
+      overflow: hidden;
+    }"""
 
-    .inst-header .brand {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .inst-header .tagline {
-      font-size: 12px;
-      opacity: 0.92;
-    }
-
-    .branch-badge {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .page-body {
+old_body_css = """    .page-body {
       padding: 16px 22px;
       flex: 1 1 auto;
-    }
+    }"""
 
-    .doc-title {
-      text-align: center;
-      font-size: 17.5px;
-      font-weight: 700;
-      margin: 4px 0 14px;
-      color: #2b174d;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
+new_body_css = """    .page-body {
+      padding: 16mm 20mm;
+      flex: 1 1 auto;
+    }"""
 
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 16px;
-      margin-bottom: 12px;
-    }
-
-    .clause {
-      margin: 0 0 10px;
-      text-align: justify;
-    }
-
-    .sig-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .sig-grid.three {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .sig-box {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      min-height: 96px;
-      background: #fcfbfe;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 14px;
-    }
-
-    th, td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: left;
-    }
-
-    th {
-      background: #f3eefc;
-    }
-
-    .inst-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 18px;
-      background: var(--digaf-lavender);
-      color: #fff;
-      font-size: 12px;
-      user-select: none;
-    }
-
-    .page-num {
-      font-weight: 700;
-    }
-
-    @page {
+old_page_css = """    @page {
       size: A4 portrait;
       margin: 8mm;
-    }
+    }"""
 
-    @media print {
-      body { background: #fff; }
-      .toolbar, .panel { display: none !important; }
-      .workspace { display: block; padding: 0; max-width: none; }
-      .pages { gap: 0; }
-      .a4-page {
+new_page_css = """    @page {
+      size: A4 portrait;
+      margin: 0;
+    }"""
+
+old_print_page = """      .a4-page {
         width: 100%;
         min-height: 279mm;
         border: none;
         box-shadow: none;
         page-break-after: always;
         break-after: page;
-      }
-      .a4-page.hidden { display: none !important; }
-      .a4-page:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="toolbar">
-    <div class="toolbar-group">
-      <label for="productSelect">የብድር ዓይነት:</label>
-      <select id="productSelect">
-        <option value="muya365">ሙያ 365 (4 ገጽ)</option>
-        <option value="minda365">ምንዳ 365 (4 ገጽ)</option>
-        <option value="house">ሙያ ኮላተራል - የቤት ካርታ (6 ገጽ)</option>
-        <option value="car">ሙያ ኮላተራል - ተሸከርካሪ/መኪና (6 ገጽ)</option>
-      </select>
-      <span id="pageCountBadge" class="branch-badge">4 Pages</span>
-    </div>
-    <div class="toolbar-group">
-      <button type="button" id="saveDraftBtn">Draft አስቀምጥ</button>
-      <button type="button" id="loadDraftBtn">Draft ክፈት</button>
-      <button type="button" class="primary" onclick="window.print()">Print / PDF</button>
-    </div>
-  </div>
+      }"""
 
-  <div class="workspace">
-    <aside class="panel">
-      <h3>የውል መረጃ ማስገቢያ</h3>
-      <div class="field"><label>ቀን</label><input id="f_date" value="14/12/2026" /></div>
-      <div class="field"><label>ተበዳሪ ሙሉ ስም</label><input id="f_borrower" value="ፌቨን የሽጥላ ሲሳይ" /></div>
-      <div class="field"><label>አድራሻ</label><input id="f_address" value="ሀረሪ ክ/ከተማ፣ ጅኔላ ወረዳ፣ አዲስ" /></div>
-      <div class="field"><label>ስልክ</label><input id="f_phone" value="0923300435" /></div>
-      <div class="field"><label>ቲን / መታወቂያ</label><input id="f_tin" value="0078744325" /></div>
-      <div class="field"><label>ዋና ብድር (ብር)</label><input id="f_principal" type="number" step="0.01" value="1500000" /></div>
-      <div class="field"><label>ጊዜ (ወራት)</label><input id="f_months" type="number" min="1" value="12" /></div>
-      <div class="field"><label>ዓመታዊ ወለድ (%)</label><input id="f_rate" type="number" step="0.1" value="32" /></div>
-      <div class="field"><label>የአገልግሎት ክፍያ (%)</label><input id="f_servicePct" type="number" step="0.1" value="10" /></div>
-      <div class="field"><label>ባንክ እና ሂሳብ</label><input id="f_bank" value="ኢትዮጵያ ንግድ ባንክ - 1000XXXXXXXXX" /></div>
-      <div class="field"><label>ተያዥ / ዋስ ስም</label><input id="f_guarantor" value="" /></div>
-      <div class="field" data-col="house"><label>የካርታ ቁጥር / ስፋት</label><input id="f_cardInfo" value="DD001026201001020106 / 46.33 ካ.ሜ" /></div>
-      <div class="field" data-col="car"><label>ተሽከርካሪ ሞዴል / ሻንሲ / ሰሌዳ</label><input id="f_carInfo" value="TVS KING (2023)" /></div>
+new_print_page = """      .a4-page {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        max-height: 297mm;
+        border: none;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }"""
 
-      <div class="calc-box" id="calcSummary"></div>
-    </aside>
+updated = src
+assert old_css in updated, "old_css not found"
+assert old_body_css in updated, "old_body_css not found"
+assert old_page_css in updated, "old_page_css not found"
+assert old_print_page in updated, "old_print_page not found"
 
-    <main class="pages" id="pagesContainer">
-      <!-- Page 1 -->
-      <section class="a4-page" data-page="1">
-        <div>
-          <div class="inst-header">
-            <div>
-              <div class="brand">ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ (Digaf Micro Credit Provider S.c)</div>
-              <div class="tagline">Access Beyond Limits</div>
-            </div>
-            <div class="branch-badge">Dire Dawa Branch</div>
-          </div>
-          <div class="page-body">
-            <div class="doc-title">የብድር ጥያቄ ማመልከቻ</div>
-            <p class="clause">ቀን፡ <strong id="v_date"></strong> — ለድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ ድሬዳዋ ቅርንጫፍ</p>
-            <div class="meta-grid">
-              <div><strong>ሙሉ ስም፡</strong> <span id="v_borrower"></span></div>
-              <div><strong>ስልክ፡</strong> <span id="v_phone"></span></div>
-              <div><strong>አድራሻ፡</strong> <span id="v_address"></span></div>
-              <div><strong>ቲን/መታወቂያ፡</strong> <span id="v_tin"></span></div>
-              <div><strong>የብድር ዓይነት፡</strong> <span id="v_product"></span></div>
-              <div><strong>ቆይታ (ወራት)፡</strong> <span id="v_months"></span></div>
-            </div>
-            <p class="clause">የተጠየቀው ብድር መጠን፡ <strong id="v_principal"></strong> ብር</p>
-            <p class="clause">ከላይ የተጠቀሰውን የብድር መጠን እና ያቀረብኩት የብድር ዋስትና ማስረጃ ትክክል መሆኑን እያረጋግጥኩ እንዲፈቀድልኝ እጠይቃለሁ።</p>
-            <div class="sig-grid">
-              <div class="sig-box"><strong>አመልካች ስም፡</strong> <span id="v_borrower_sig"></span><br><br>ፊርማ፡ ___________________</div>
-              <div class="sig-box"><strong>የብድር መኮንን፡</strong> ደረጀ ሰለሞን<br><br>ፊርማ፡ ___________________</div>
-            </div>
-          </div>
-        </div>
-        <div class="inst-footer">
-          <span>+251 112 787 390 | www.digaf.et</span>
-          <span class="page-num">ገጽ 1</span>
-        </div>
-      </section>
+updated = updated.replace(old_css, new_css, 1)
+updated = updated.replace(old_body_css, new_body_css, 1)
+updated = updated.replace(old_page_css, new_page_css, 1)
+updated = updated.replace(old_print_page, new_print_page, 1)
 
-      <!-- Page 2 -->
-      <section class="a4-page" data-page="2">
-        <div>
-          <div class="inst-header">
-            <div>
-              <div class="brand">ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ (Digaf Micro Credit Provider S.c)</div>
-              <div class="tagline">Access Beyond Limits</div>
-            </div>
-            <div class="branch-badge">Dire Dawa Branch</div>
-          </div>
-          <div class="page-body">
-            <div class="doc-title" id="v_contractTitle">የብድር ውል ስምምነት</div>
-            <p class="clause"><strong>1.1.</strong> ይህ የብድር ውል ስምምነት በቀን <span id="v_date2"></span> በድሬዳዋ ቅ/ጽ/ቤት ተፈጽሟል።</p>
-            <p class="clause"><strong>1.2.</strong> አበዳሪው ለተበዳሪው ብር <strong id="v_principal2"></strong> ያበደረ ሲሆን በ<strong id="v_months2"></strong> ወር ክፍያ ይጠናቀቃል።</p>
-            <p class="clause"><strong>1.3.</strong> የአገልግሎት ክፍያ (<span id="v_servicePct"></span>%): ብር <strong id="v_serviceFee"></strong>፤ ተ.እ.ታ (15%): ብር <strong id="v_vat"></strong>፤ ቴምብር: ብር <strong id="v_stamp"></strong>፤ የአደጋ ስጋት ፈንድ (1%): ብር <strong id="v_drf"></strong>፤ ጠቅላላ ተቀናሽ: ብር <strong id="v_totalDed"></strong>።</p>
-            <p class="clause"><strong>1.4.</strong> ዓመታዊ ወለድ (<span id="v_rate"></span>%): ጠቅላላ ግምታዊ ወለድ ብር <strong id="v_interest"></strong>።</p>
-            <p class="clause"><strong>1.5.</strong> ወርሃዊ እኩል ክፍያ፡ ብር <strong id="v_monthly"></strong>።</p>
-            <p class="clause"><strong>1.6.</strong> ከክፍያ ቀን አምስት ቀን ካለፈ በዘገየው ክፍያ ላይ በየቀኑ 0.2% ቅጣት ይታሰባል።</p>
-            <p class="clause"><strong>1.7.</strong> ለተከታታይ ሁለት ወር ካልተከፈለ በፍ/ብ/ሕ/ቁ 2854 መሠረት ዋስትናውን በጨረታ የመሸጥ መብት አለው።</p>
-            <p class="clause"><strong>1.8.</strong> ቀሪ ብር በ<strong id="v_bank"></strong> ገቢ ይደረጋል።</p>
-            <p class="clause"><strong>1.9.</strong> ክፍያ በድርጅቱ የባንክ አካውንት ብቻ መፈጸም አለበት።</p>
-            <p class="clause"><strong>1.10.</strong> ይህ ውል በፍ/ብ/ሕ/ቁ 1731 እና 2005 መሠረት የጸና ነው።</p>
-          </div>
-        </div>
-        <div class="inst-footer">
-          <span>+251 112 787 390 | www.digaf.et</span>
-          <span class="page-num">ገጽ 2</span>
-        </div>
-      </section>
+with open("digaf-forms-v3.html", "w", encoding="utf-8") as f:
+    f.write(updated)
 
-      <!-- Page 3 -->
-      <section class="a4-page" data-page="3">
-        <div>
-          <div class="inst-header">
-            <div>
-              <div class="brand">ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ (Digaf Micro Credit Provider S.c)</div>
-              <div class="tagline">Access Beyond Limits</div>
-            </div>
-            <div class="branch-badge">Dire Dawa Branch</div>
-          </div>
-          <div class="page-body">
-            <div class="doc-title">የተቀናሽና የክፍያ ማጠቃለያ</div>
-            <table>
-              <thead>
-                <tr><th>ዝርዝር</th><th>መጠን (ብር)</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>ዋና ብድር</td><td id="t_principal"></td></tr>
-                <tr><td>የአገልግሎት ክፍያ</td><td id="t_service"></td></tr>
-                <tr><td>ተ.እ.ታ (15%)</td><td id="t_vat"></td></tr>
-                <tr><td>ቴምብር ቀረጥ</td><td id="t_stamp"></td></tr>
-                <tr><td>የአደጋ ስጋት ፈንድ (1%)</td><td id="t_drf"></td></tr>
-                <tr><td><strong>ጠቅላላ ተቀናሽ</strong></td><td id="t_ded"></td></tr>
-                <tr><td><strong>ወርሃዊ ክፍያ</strong></td><td id="t_monthly"></td></tr>
-              </tbody>
-            </table>
-            <div class="sig-grid" style="margin-top:24px;">
-              <div class="sig-box"><strong>ስለ አበዳሪ (ተወካይ)</strong><br><br>ፊርማ፡ ___________________</div>
-              <div class="sig-box"><strong>ስለ ተበዳሪ</strong><br><br>ፊርማ፡ ___________________</div>
-            </div>
-          </div>
-        </div>
-        <div class="inst-footer">
-          <span>+251 112 787 390 | www.digaf.et</span>
-          <span class="page-num">ገጽ 3</span>
-        </div>
-      </section>
-
-      <!-- Page 4 (Last page for Muya 365 & Minda 365; Guarantor for Collateral) -->
-      <section class="a4-page" data-page="4">
-        <div>
-          <div class="inst-header">
-            <div>
-              <div class="brand">ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ (Digaf Micro Credit Provider S.c)</div>
-              <div class="tagline">Access Beyond Limits</div>
-            </div>
-            <div class="branch-badge">Dire Dawa Branch</div>
-          </div>
-          <div class="page-body">
-            <div class="doc-title">የዋስትና ውል (ተያዥ)</div>
-            <p class="clause">ዋስትና ሰጪ፡ <strong id="v_guarantor"></strong> — ለተበዳሪ <strong id="v_borrower4"></strong> የዋና ብድር <strong id="v_principal4"></strong> ዋስ መሆኔን አረጋግጣለሁ።</p>
-            <p class="clause">ብድሩ ሙሉ በሙሉ ተመላሽ እስከሚሆን ድረስ ይህ የዋስትና ውል አይሰረዝም።</p>
-            <div class="sig-grid">
-              <div class="sig-box"><strong>የተያዥ ስም</strong><br><br>ፊርማ፡ ___________________</div>
-              <div class="sig-box"><strong>የአበዳሪ ተወካይ</strong><br><br>ፊርማ፡ ___________________</div>
-            </div>
-          </div>
-        </div>
-        <div class="inst-footer">
-          <span>+251 112 787 390 | www.digaf.et</span>
-          <span class="page-num">ገጽ 4</span>
-        </div>
-      </section>
-
-      <!-- Page 5 (Collateral only) -->
-      <section class="a4-page collateral-only" data-page="5">
-        <div>
-          <div class="inst-header">
-            <div>
-              <div class="brand">ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ (Digaf Micro Credit Provider S.c)</div>
-              <div class="tagline">Access Beyond Limits</div>
-            </div>
-            <div class="branch-badge">Dire Dawa Branch</div>
-          </div>
-          <div class="page-body">
-            <div class="doc-title" id="v_colTitle">የመያዣ ውል ስምምነት</div>
-            <p class="clause">አበዳሪ ለተበዳሪ <strong id="v_borrower5"></strong> የብር <strong id="v_principal5"></strong> ብድር ዋስትና ይሆን ዘንድ የሚከተለውን ንብረት በመያዣ ይዟል፡-</p>
-            <p class="clause" id="v_colDetail"></p>
-            <p class="clause">የተያዘው ንብረት ብድሩን ለማስመለስ በቂ ካልሆነ በተበዳሪው ስም ያሉ ሌሎች ንብረቶችን የማስመለስ መብት የተጠበቀ ነው።</p>
-          </div>
-        </div>
-        <div class="inst-footer">
-          <span>+251 112 787 390 | www.digaf.et</span>
-          <span class="page-num">ገጽ 5</span>
-        </div>
-      </section>
-
-      <!-- Page 6 (Collateral only) -->
-      <section class="a4-page collateral-only" data-page="6">
-        <div>
-          <div class="inst-header">
-            <div>
-              <div class="brand">ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ (Digaf Micro Credit Provider S.c)</div>
-              <div class="tagline">Access Beyond Limits</div>
-            </div>
-            <div class="branch-badge">Dire Dawa Branch</div>
-          </div>
-          <div class="page-body">
-            <div class="doc-title">የመያዣ ውል ፊርማና ምስክሮች</div>
-            <div class="sig-grid three">
-              <div class="sig-box"><strong>ስለ አበዳሪ</strong><br><br>ፊርማ፡ ___________</div>
-              <div class="sig-box"><strong>ስለ ተበዳሪ</strong><br><br>ፊርማ፡ ___________</div>
-              <div class="sig-box"><strong>ስለ አስያዥ</strong><br><br>ፊርማ፡ ___________</div>
-            </div>
-            <table>
-              <thead>
-                <tr><th>ምስክር</th><th>ሙሉ ስም</th><th>ፊርማ</th><th>ቀን</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td></td><td></td><td></td></tr>
-                <tr><td>2</td><td></td><td></td><td></td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div class="inst-footer">
-          <span>+251 112 787 390 | www.digaf.et</span>
-          <span class="page-num">ገጽ 6</span>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    const PRODUCT_META = {
-      muya365: { pages: 4, label: "ሙያ 365", title: "የንግድ ማስፋፊያ ብድር ውል", rate: 32, servicePct: 9, collateral: false },
-      minda365: { pages: 4, label: "ምንዳ 365", title: "የደሞዝ ጥሪት ብድር ውል", rate: 24, servicePct: 9, collateral: false },
-      house: { pages: 6, label: "ሙያ ኮላተራል - የቤት ካርታ", title: "የንግድ ማስፋፊያ ብድር ውል", rate: 32, servicePct: 10, collateral: true },
-      car: { pages: 6, label: "ሙያ ኮላተራል - ተሸከርካሪ/መኪና", title: "የንግድ ማስፋፊያ ብድር ውል", rate: 32, servicePct: 10, collateral: true }
-    };
-
-    const fmt = (n) => Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-    function updateAll() {
-      const key = document.getElementById("productSelect").value;
-      const meta = PRODUCT_META[key];
-
-      document.querySelectorAll(".collateral-only").forEach((el) => {
-        el.classList.toggle("hidden", !meta.collateral);
-      });
-      document.querySelectorAll('[data-col]').forEach((el) => {
-        el.style.display = el.dataset.col === key ? "block" : "none";
-      });
-      document.getElementById("pageCountBadge").textContent = `${meta.pages} Pages`;
-
-      const principal = parseFloat(document.getElementById("f_principal").value) || 0;
-      const months = Math.max(1, parseInt(document.getElementById("f_months").value, 10) || 12);
-      const rate = (parseFloat(document.getElementById("f_rate").value) || 0) / 100;
-      const servicePct = parseFloat(document.getElementById("f_servicePct").value) || 0;
-
-      const serviceFee = principal * (servicePct / 100);
-      const vat = serviceFee * 0.15;
-      const stamp = key === "minda365" || key === "muya365" ? 5 : principal * 0.01;
-      const drf = principal * 0.01;
-      const totalDed = serviceFee + vat + stamp + drf;
-
-      const r = rate / 12;
-      const monthly = r > 0 ? (principal * r) / (1 - Math.pow(1 + r, -months)) : principal / months;
-      const totalInterest = Math.max(0, monthly * months - principal);
-
-      const vals = {
-        date: document.getElementById("f_date").value,
-        borrower: document.getElementById("f_borrower").value,
-        address: document.getElementById("f_address").value,
-        phone: document.getElementById("f_phone").value,
-        tin: document.getElementById("f_tin").value,
-        bank: document.getElementById("f_bank").value,
-        guarantor: document.getElementById("f_guarantor").value || "________________"
-      };
-
-      const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-      setText("v_date", vals.date); setText("v_date2", vals.date);
-      setText("v_borrower", vals.borrower); setText("v_borrower_sig", vals.borrower);
-      setText("v_borrower4", vals.borrower); setText("v_borrower5", vals.borrower);
-      setText("v_address", vals.address); setText("v_phone", vals.phone); setText("v_tin", vals.tin);
-      setText("v_product", meta.label); setText("v_contractTitle", meta.title);
-      setText("v_months", months); setText("v_months2", months);
-      setText("v_principal", fmt(principal)); setText("v_principal2", fmt(principal));
-      setText("v_principal4", fmt(principal)); setText("v_principal5", fmt(principal));
-      setText("v_servicePct", servicePct); setText("v_serviceFee", fmt(serviceFee));
-      setText("v_vat", fmt(vat)); setText("v_stamp", fmt(stamp)); setText("v_drf", fmt(drf));
-      setText("v_totalDed", fmt(totalDed)); setText("v_rate", (rate * 100).toFixed(0));
-      setText("v_interest", fmt(totalInterest)); setText("v_monthly", fmt(monthly));
-      setText("v_bank", vals.bank); setText("v_guarantor", vals.guarantor);
-
-      setText("t_principal", fmt(principal)); setText("t_service", fmt(serviceFee));
-      setText("t_vat", fmt(vat)); setText("t_stamp", fmt(stamp));
-      setText("t_drf", fmt(drf)); setText("t_ded", fmt(totalDed)); setText("t_monthly", fmt(monthly));
-
-      if (key === "house") {
-        setText("v_colTitle", "የማይንቀሳቀስ ንብረት መያዣ ውል ስምምነት");
-        setText("v_colDetail", `የቤት ካርታ መረጃ፡ ${document.getElementById("f_cardInfo").value} (ፍ/ብ/ሕ/ቁ 3045፣ 3041)።`);
-      } else if (key === "car") {
-        setText("v_colTitle", "የመኪና መያዣ ውል ስምምነት");
-        setText("v_colDetail", `ተሽከርካሪ መረጃ፡ ${document.getElementById("f_carInfo").value} (ፍ/ብ/ሕ/ቁ 2825፣ 2829)።`);
-      }
-
-      document.getElementById("calcSummary").innerHTML =
-        `ጠቅላላ ተቀናሽ: <strong>${fmt(totalDed)}</strong><br>` +
-        `ወርሃዊ ክፍያ: <strong>${fmt(monthly)}</strong>`;
-    }
-
-    document.querySelectorAll("input, select").forEach((el) => {
-      el.addEventListener("input", updateAll);
-      el.addEventListener("change", updateAll);
-    });
-
-    document.getElementById("productSelect").addEventListener("change", (e) => {
-      const meta = PRODUCT_META[e.target.value];
-      document.getElementById("f_rate").value = meta.rate;
-      document.getElementById("f_servicePct").value = meta.servicePct;
-      updateAll();
-    });
-
-    document.getElementById("saveDraftBtn").addEventListener("click", () => {
-      const data = { product: document.getElementById("productSelect").value };
-      document.querySelectorAll("aside input").forEach((i) => (data[i.id] = i.value));
-      localStorage.setItem("digaf_draft_v1", JSON.stringify(data));
-      alert("Draft saved.");
-    });
-
-    document.getElementById("loadDraftBtn").addEventListener("click", () => {
-      const raw = localStorage.getItem("digaf_draft_v1");
-      if (!raw) return alert("No saved draft found.");
-      const data = JSON.parse(raw);
-      if (data.product) document.getElementById("productSelect").value = data.product;
-      Object.entries(data).forEach(([k, v]) => {
-        const el = document.getElementById(k);
-        if (el) el.value = v;
-      });
-      updateAll();
-    });
-
-    updateAll();
-  </script>
-</body>
-</html>
-"""
-
-with open("digaf-forms-v2.html", "w", encoding="utf-8") as f:
-    f.write(html)
-print("Saved digaf-forms-v2.html")
+print("Saved digaf-forms-v3.html")
