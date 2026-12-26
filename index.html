@@ -91,7 +91,7 @@
 
     .workspace {
       display: grid;
-      grid-template-columns: 285px 1fr;
+      grid-template-columns: 300px 1fr;
       gap: 16px;
       padding: 16px;
       max-width: 1440px;
@@ -105,6 +105,8 @@
       border-radius: 4px;
       padding: 12px;
       height: fit-content;
+      max-height: calc(100vh - 82px);
+      overflow-y: auto;
       position: sticky;
       top: 62px;
     }
@@ -117,10 +119,19 @@
       padding-bottom: 5px;
     }
 
+    .panel-section {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--digaf-border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--digaf-purple-deep);
+    }
+
     .field { margin-bottom: 7px; }
     .field label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--digaf-muted);
       margin-bottom: 2px;
     }
@@ -164,8 +175,8 @@
       background: #fff;
       border: 1px solid var(--digaf-border);
       box-shadow: 0 4px 16px rgba(90, 52, 166, 0.08);
-      font-size: 12pt;
-      line-height: 1.48;
+      font-size: 11.5pt;
+      line-height: 1.44;
       color: #000;
       display: flex;
       flex-direction: column;
@@ -176,7 +187,7 @@
     .word-page.hidden { display: none; }
 
     .page-body {
-      padding: 6mm 18mm 8mm 18mm;
+      padding: 5mm 18mm 7mm 18mm;
       flex: 1 1 auto;
     }
 
@@ -184,7 +195,7 @@
       text-align: center;
       font-weight: 700;
       font-size: 13pt;
-      margin: 8px 0 7px;
+      margin: 7px 0 6px;
       color: var(--digaf-purple-deep);
       text-decoration: underline;
       text-decoration-color: var(--digaf-purple-soft);
@@ -192,20 +203,19 @@
     }
 
     p {
-      margin: 0 0 6px;
+      margin: 0 0 5px;
       text-align: justify;
       white-space: pre-wrap;
     }
 
-    /* No tables: pure inline/block Word-style party & witness lines */
     .party-row {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       margin: 12px 0 8px;
       padding-top: 6px;
       border-top: 1px solid #e6dcf8;
-      font-size: 11.5pt;
+      font-size: 11pt;
     }
 
     .party-col {
@@ -219,11 +229,10 @@
 
     .witness-line {
       margin: 5px 0;
-      font-size: 11.5pt;
+      font-size: 11pt;
       line-height: 1.55;
     }
 
-    /* Harmonized Official Digaf Header */
     .digaf-header {
       width: 100%;
       padding: 10px 18mm 6px 18mm;
@@ -304,7 +313,6 @@
       background: linear-gradient(90deg, #ede5fc 0%, #b694f0 45%, #7d4fd0 100%);
     }
 
-    /* Harmonized Purple Digaf page footer */
     .digaf-footer {
       width: 100%;
       background: linear-gradient(90deg, #693ec0 0%, #8457d8 52%, #a67eed 100%);
@@ -376,9 +384,8 @@
     }
 
     @media print {
-      .audit-bar { display: none !important; }
+      .audit-bar, .toolbar, .panel { display: none !important; }
       body { background: #fff; }
-      .toolbar, .panel { display: none !important; }
       .workspace { display: block; padding: 0; max-width: none; }
       .pages { gap: 0; }
       .word-page {
@@ -415,16 +422,19 @@
       <span id="pageCountBadge">4 Pages</span>
     </div>
     <div class="toolbar-group">
+      <label style="font-weight:400; font-size:12px; cursor:pointer;">
+        <input type="checkbox" id="normalizeSpellingToggle" /> Normalize Word Typos
+      </label>
       <button type="button" id="resetBlankBtn">ባዶ [Template]</button>
       <button type="button" id="saveDraftBtn">Draft አስቀምጥ</button>
       <button type="button" id="loadDraftBtn">Draft ክፈት</button>
-      <button type="button" id="checkArticlesBtn">Check Articles (1.x)</button>
+      <button type="button" id="checkArticlesBtn">Audit Sections</button>
       <button type="button" class="primary" onclick="window.print()">Print / PDF</button>
     </div>
   </div>
 
   <div class="audit-bar" id="articleAuditBar" aria-live="polite">
-    <div id="articleAuditSummary">Checking articles 1.1 – 1.10...</div>
+    <div id="articleAuditSummary">Checking contract articles...</div>
     <div class="audit-tags" id="articleAuditChips"></div>
   </div>
 
@@ -432,19 +442,38 @@
     <aside class="panel">
       <h3>የውል መረጃ</h3>
       <div class="field"><label>ቀን</label><input id="f_date" value="[ቀን/ወር/ዓ.ም]" /></div>
+      <div class="field"><label>የክፍያ ማጠናቀቂያ ቀን (ኮላተራል)</label><input id="f_dueDate" value="[ቀን/ወር/ዓ.ም]" /></div>
       <div class="field"><label>ተበዳሪ ሙሉ ስም</label><input id="f_borrower" value="[ተበዳሪ ሙሉ ስም]" /></div>
-      <div class="field"><label>አድራሻ</label><input id="f_address" value="[ድሬዳዋ] ክ/ከተማ ወረዳ [2] ቀበሌ [አዲስ]" /></div>
+      <div class="field"><label>አድራሻ (ክልል/ከተማ/ወረዳ/ቀበሌ)</label><input id="f_address" value="[ድሬዳዋ] ክ/ከተማ ወረዳ [2] ቀበሌ [2]" /></div>
+      <div class="field"><label>የቤት ቁጥር</label><input id="f_houseNo" value="አዲስ" /></div>
       <div class="field"><label>ስልክ</label><input id="f_phone" value="[ስልክ ቁጥር]" /></div>
       <div class="field"><label>መታወቂያ / ፋይዳ</label><input id="f_id" value="[መታወቂያ/ፋይዳ ቁጥር]" /></div>
       <div class="field"><label>ቲን / ግብር መክፈያ</label><input id="f_tin" value="[ቲን ቁጥር]" /></div>
+      <div class="field"><label>የተበዳሪ መስሪያ ቤት / ቅርንጫፍ</label><input id="f_workplace" value="[የግል] ቅርንጫፍ [ድሬዳዋ]" /></div>
+      <div class="field"><label>የብድር መኮንን ስም</label><input id="f_officer" value="ደረጀ ሰለሞን" /></div>
+      <div class="field"><label>የተወካይ ስም</label><input id="f_repName" value="[ተወካይ ስም]" /></div>
       <div class="field"><label>ዋና ብድር (ብር)</label><input id="f_principal" type="number" step="0.01" value="0" /></div>
+      <div class="field"><label>ዋና ብድር በፊደል</label><input id="f_principalWords" value="[በፊደል ብር ብቻ]" /></div>
       <div class="field"><label>ጊዜ (ወራት)</label><input id="f_months" type="number" min="1" value="12" /></div>
       <div class="field"><label>ዓመታዊ ወለድ (%)</label><input id="f_rate" type="number" step="0.1" value="24" /></div>
       <div class="field"><label>የአገልግሎት ክፍያ (%)</label><input id="f_servicePct" type="number" step="0.1" value="9" /></div>
       <div class="field"><label>ባንክ እና ሂሳብ</label><input id="f_bank" value="[ንግድ ባንክ] - [1000XXXXXXXXX]" /></div>
-      <div class="field"><label>ተያዥ / አስያዥ ስም</label><input id="f_guarantor" value="[የዋስትና ሰጪ ሙሉ ስም]" /></div>
-      <div class="field" data-col="house"><label>የቤት ካርታ መረጃ</label><input id="f_cardInfo" value="[የካርታ ምዝገባ ቁጥር / ስፋት]" /></div>
-      <div class="field" data-col="car"><label>ተሽከርካሪ መረጃ</label><input id="f_carInfo" value="[TVS KING / 2023 / ሻንሲ / ሰሌዳ]" /></div>
+
+      <div class="panel-section">የተበዳሪው ተያዥ (ገጽ 4)</div>
+      <div class="field"><label>ተያዥ ሙሉ ስም</label><input id="f_guarantor" value="[የዋስትና ሰጪ ሙሉ ስም]" /></div>
+      <div class="field"><label>ተያዥ አድራሻ</label><input id="f_gAddress" value="ክልል [ድሬዳዋ] ክ/ከተማ/ዞን [ድሬዳዋ] ወረዳ [ወረዳ] ቀበሌ [ቀበሌ] የቤ/ቁ [የቤ/ቁ]" /></div>
+      <div class="field"><label>ተያዥ ስልክ</label><input id="f_gPhone" value="[ስልክ ቁጥር]" /></div>
+      <div class="field"><label>ተያዥ መታወቂያ / ፋይዳ</label><input id="f_gId" value="[መታወቂያ ቁጥር]" /></div>
+      <div class="field"><label>ተያዥ መስሪያ ቦታ</label><input id="f_gWorkplace" value="[የመስሪያ ቦታ]" /></div>
+
+      <div class="panel-section" data-col="all">አስያዥ / ንብረት መረጃ (ገጽ 5–6)</div>
+      <div class="field" data-col="all"><label>አስያዥ ሙሉ ስም</label><input id="f_pledgor" value="[አስያዥ ሙሉ ስም]" /></div>
+      <div class="field" data-col="all"><label>አስያዥ አድራሻ</label><input id="f_pAddress" value="ክልል [ድሬዳዋ] ክ/ከተማ/ዞን [ድሬዳዋ] ወረዳ [2] ቀበሌ [2] የቤ/ቁ [አዲስ]" /></div>
+      <div class="field" data-col="all"><label>አስያዥ ስልክ &amp; ቲን</label><input id="f_pContact" value="ስልክ ቁጥር [ስልክ ቁጥር] ቲን/ግብር መክፈያ/ቁጥር [ቲን ቁጥር]" /></div>
+      <div class="field" data-col="all"><label>አስያዥ መስሪያ ቤት</label><input id="f_pWorkplace" value="[የመስሪያ ቤት ስም] ቅርንጫፍ [ድሬዳዋ]" /></div>
+      <div class="field" data-col="house"><label>የቤት ካርታ መረጃ</label><input id="f_cardInfo" value="[ድሬዳዋ] ከተማ [02] ቀበሌ የካርታ ምዝገባ ቁጥር [ቁጥር] የተሰጠበት ቀን [ቀን/ዓ.ም] የቦታው ስፋት [00.00] ካሬ ሜትር ፡የቦታው አገልግሎት ለመኖሪያ የሆነውን ቤት" /></div>
+      <div class="field" data-col="car"><label>ተሽከርካሪ መረጃ</label><input id="f_carInfo" value="የተሽከርካሪው ዓይነት [ትራይ ሳይክል / መኪና] ሞዴል [TVS KING] የተሰራበት ዘመን [2023] ፤ የሻንሲ ቁጥሩ [ሻንሲ ቁጥር] የሞተር ቁጥሩ [ሞተር ቁጥር] እና የሰሌዳ ቁጥ [ሰሌዳ ቁጥር] የሆነውን [ተሽከርካሪ]" /></div>
+
       <div class="calc-box" id="calcSummary"></div>
     </aside>
 
@@ -454,9 +483,7 @@
         <div class="digaf-header">
           <div class="digaf-brand-mark">
             <div class="digaf-bars" aria-hidden="true">
-              <span class="b1"></span>
-              <span class="b2"></span>
-              <span class="b3"></span>
+              <span class="b1"></span><span class="b2"></span><span class="b3"></span>
             </div>
             <div class="digaf-wordmark">Digaf<sup>TM</sup></div>
           </div>
@@ -472,8 +499,8 @@
           <div class="doc-heading">የብድር ጥያቄ ማመልከቻ</div>
           <p>ሙሉ ስም: <span id="v_borrower"></span></p>
           <p>አድራሻ: <span id="v_address"></span></p>
-          <p>የቤት ቁጥር: አዲስ &nbsp;&nbsp; ስልክ ቁጥር: <span id="v_phone"></span></p>
-          <p>የተጠየቀው ብድር መጠን በአሀዝ: <span id="v_principal"></span></p>
+          <p>የቤት ቁጥር: <span id="v_houseNo"></span> &nbsp;&nbsp; ስልክ ቁጥር: <span id="v_phone"></span></p>
+          <p>የተጠየቀው ብድር መጠን በአሀዝ: <span id="v_principal"></span> /<span id="v_principalWords"></span>/</p>
           <p>የብድር አይነት: <span id="v_product"></span></p>
           <p>የብድር የቆይታ ጊዜ (በወራት): <span id="v_months"></span></p>
           <p>የቀረበው የዋስትና ዓይነት: <span id="v_collateralType"></span></p>
@@ -486,13 +513,11 @@
         </div>
         <div class="digaf-footer">
           <div class="digaf-footer-left">
-            <div>+251 112 787 390</div>
-            <div>+251 112 782 252</div>
-            <div>www.digaf.et</div>
+            <div>+251 112 787 390</div><div>+251 112 782 252</div><div>www.digaf.et</div>
           </div>
           <div class="digaf-footer-right">
             <div>Addis Ababa, Ethiopia Bole W.12,</div>
-            <div>Refenti Appartments Complex, 2nd Floor</div>
+            <div class="v_footerAddr">Refenti Appartments Complex, 2nd Floor</div>
           </div>
         </div>
       </section>
@@ -502,9 +527,7 @@
         <div class="digaf-header">
           <div class="digaf-brand-mark">
             <div class="digaf-bars" aria-hidden="true">
-              <span class="b1"></span>
-              <span class="b2"></span>
-              <span class="b3"></span>
+              <span class="b1"></span><span class="b2"></span><span class="b3"></span>
             </div>
             <div class="digaf-wordmark">Digaf<sup>TM</sup></div>
           </div>
@@ -518,29 +541,27 @@
           <div class="doc-heading" id="v_contractTitle">የደሞዝ ጥሪት ብድር ውል</div>
           <p>አበዳሪ፡- ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ የ [ድሬዳዋ] ቅርንጫፍ ጽ/ቤት</p>
           <p>አድራሻ፡ ክልል [ድሬዳዋ] ክ/ከተማ ወረዳ [2] የቤ/ቁ [አዲስ]</p>
-          <p>ተበዳሪ፡- ሙሉ ስም አቶ/ወ/ሮ/ሪት <span id="v_borrower2"></span></p>
-          <p>አድራሻ፡ <span id="v_address2"></span> &nbsp; ስልክ ቁጥር: <span id="v_phone2"></span> &nbsp; ቲን/ግብር መክፈያ/ቁጥር: <span id="v_tin"></span></p>
+          <p>ተበዳሪ፡- ሙሉ ስም <span class="v_titlePrefix">አቶ/ወ/ሮ/ሪት</span> <span id="v_borrower2"></span></p>
+          <p>አድራሻ፡ <span id="v_address2"></span> የቤ/ቁ <span id="v_houseNo2"></span> &nbsp; ስልክ ቁጥር: <span id="v_phone2"></span> &nbsp; ቲን/ግብር መክፈያ/ቁጥር: <span id="v_tin"></span></p>
           <div class="doc-heading">የውል ስምምነት</div>
           <p>1.1. ይህ የብድር ውል ስምምነት ዛሬ <span id="v_date2"></span> እ.አ.አ በድሬዳዋ ቅ/ጽ/ቤት ውስጥ ተፈፅሟል፡፡</p>
           <p>1.2. አበዳሪው ለተበዳሪው ብር <span id="v_principal2"></span> ያበደረ ሲሆን ተበዳሪውም የተበደረውን ገንዘብ በ<span id="v_months2"></span> ወር ክፍያ ሊያጠናቅቅ ተስማምቷል፡፡</p>
-          <p>1.3. ተበዳሪው በቅድሚያ ተቀናሽ የሚደረግ የአገልግሎት ክፍያ <span id="v_servicePct"></span>% ብር <span id="v_serviceFee"></span> ከአገልግሎት ክፍያ ላይ የሚታሰብ 15% ተ.እ.ታ ብር <span id="v_vat"></span> <span id="v_insClause"></span>የቴምብር ቀረጥ ብር <span id="v_stamp"></span> እንዲሁም የኢትዮጵያ የአደጋ ስጋት ፈንድ ክፍያ 1% ብር <span id="v_drf"></span> ጠቅላላ ብር <span id="v_totalDed"></span> ከዋናው የብድር ገንዘብ ላይ ተቀናሽ ተደርጎ እንዲገባ ተስማምቷል፡፡</p>
+          <p>1.3. ተበዳሪው በቅድሚያ ተቀናሽ የሚደረግ የአገልግሎት ክፍያ <span id="v_servicePct"></span>% ብር <span id="v_serviceFee"></span> ከአገልግሎት ክፍያ ላይ የሚታሰብ 15% ተ.እ.ታ ብር <span id="v_vat"></span> <span id="v_insClause"></span>የቴምብር ቀረጥ ብር <span id="v_stamp"></span> እንዲሁም የ<span class="v_ethiopia">ኢትዮጲያ</span> የአደጋ ስጋት ፈንድ ክፍያ 1% ብር <span id="v_drf"></span> ጠቅላላ ብር <span id="v_totalDed"></span> ከዋናው የብድር ገንዘብ ላይ ተቀናሽ ተደርጎ እንዲገባ ተስማምቷል፡፡</p>
           <p>1.4. እንዲሁም በየወሩ ከዋናው ብድር ጋር የሚመለስ በዓመት በሚታሰብ <span id="v_rate"></span>% ወለድ ብር <span id="v_interest"></span> ለአበዳሪው ተቋም ለመክፈል ተስማምቷል፡፡</p>
           <p>1.5. ክፍያውም በቀን [ቀን/ወር/ዓ.ም] እ.አ.አ ጀምሮ ለ(<span id="v_months2b"></span>) ወር በየወሩ በእኩል ክፍያ ብር <span id="v_monthly"></span> ሆኖ እዳው ሙሉ በሙሉ ተከፍሎ እስከሚጠናቀቅ ሳይቋረጥ ለአበዳሪው ተቋም ገቢ ያደርጋል፡፡</p>
           <p>1.6. ተበዳሪው ወርሃዊ ክፍያ መፈፀም ካለበት ቀን አምስት ቀን ካሳለፈ በዘገየው ክፍያ ላይ በየቀኑ በሚታሰብ በ0.2% ቅጣት ሊከፍል ተስማምቷል፡፡</p>
           <p id="v_auctionClause"></p>
-          <p>1.8. ተበዳሪው ከላይ የተጠቀሰውን የአገልግሎት ክፍያ እና የብድር ኢንሹራንስ ከብድሩ ተቀንሶ ቀሪው በ<span id="v_bank"></span> አካውንት ቁጥር ገቢ እንዲደረግለት ተስማምቷል፡፡</p>
-          <p>1.9. ደንበኛው ማንኛውንም ክፍያ ሲፈጽም የድርጅቱን የባንክ አካውንት ብቻ መጠቀም አለበት ነገር ግን ይህ ባይሆን በደንበኛው ስም የተመዘገበው ብድር እንዳልተከፈለ ይቆጠራል፡፡</p>
-          <p>1.10. ይህ የብድር ውል በፍ/ብ/ሕ/ቁ 1731 እና 2005 መሰረት የጸና ውል ነው፡፡</p>
+          <p id="v_clause18"></p>
+          <p id="v_clause19"></p>
+          <p id="v_clause110"></p>
         </div>
         <div class="digaf-footer">
           <div class="digaf-footer-left">
-            <div>+251 112 787 390</div>
-            <div>+251 112 782 252</div>
-            <div>www.digaf.et</div>
+            <div>+251 112 787 390</div><div>+251 112 782 252</div><div>www.digaf.et</div>
           </div>
           <div class="digaf-footer-right">
             <div>Addis Ababa, Ethiopia Bole W.12,</div>
-            <div>Refenti Appartments Complex, 2nd Floor</div>
+            <div class="v_footerAddr">Refenti Appartments Complex, 2nd Floor</div>
           </div>
         </div>
       </section>
@@ -550,9 +571,7 @@
         <div class="digaf-header">
           <div class="digaf-brand-mark">
             <div class="digaf-bars" aria-hidden="true">
-              <span class="b1"></span>
-              <span class="b2"></span>
-              <span class="b3"></span>
+              <span class="b1"></span><span class="b2"></span><span class="b3"></span>
             </div>
             <div class="digaf-wordmark">Digaf<sup>TM</sup></div>
           </div>
@@ -565,33 +584,31 @@
         <div class="page-body">
           <div class="party-row">
             <div class="party-col">
-              <strong>ስለ ተበዳሪ</strong><br>
+              <strong>የተበዳሪው</strong><br>
               ስም: <span id="v_borrower3"></span><br>
               ፊርማ: ___________<br>
               ቀን: ___________
             </div>
             <div class="party-col">
-              <strong>ስለ አበዳሪ</strong><br>
-              ተወካይ ስም: [ተወካይ ስም]<br>
+              <strong>የአበዳሪው ተቋም</strong><br>
+              ተወካይ ስም: <span id="v_repName3"></span><br>
               ፊርማ: ___________<br>
               ቀን: ___________
             </div>
           </div>
           <p style="margin-top:14px;">እማኞች፡- እኛ ስማችን ከዚህ በታች የተገለፀው እማኞች ይህ የብድር ውል ስምምነት በአበዳሪውና በተበዳሪው መካከል በትክክል መፈፀሙን ያየንና የሰማን መሆናችንን በፊርማችን እናረጋግጣለን፡፡</p>
-          <p>የብድር መኮንን ስም: ደረጀ ሰለሞን &nbsp;&nbsp; ፊርማ: ___________ &nbsp;&nbsp; ቀን: [ቀን/ወር/ዓ.ም]</p>
-          <div class="witness-line">የምስክሮች ሙሉ ስም &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ፊርማ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ቀን</div>
+          <p>የብድር መኮንን: <span id="v_officer"></span> &nbsp;&nbsp; <span class="v_sigWord">ፈርማ</span>: ___________ &nbsp;&nbsp; ቀን: ___________</p>
+          <div class="witness-line">የምስክሮች ሙሉ ስም &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="v_sigWord">ፈርማ</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ቀን</div>
           <div class="witness-line">1. ______________________ &nbsp; ____________ &nbsp; ____________</div>
           <div class="witness-line">2. ______________________ &nbsp; ____________ &nbsp; ____________</div>
         </div>
         <div class="digaf-footer">
           <div class="digaf-footer-left">
-            <div>+251 112 787 390</div>
-            <div>+251 112 782 252</div>
-            <div>www.digaf.et</div>
+            <div>+251 112 787 390</div><div>+251 112 782 252</div><div>www.digaf.et</div>
           </div>
           <div class="digaf-footer-right">
             <div>Addis Ababa, Ethiopia Bole W.12,</div>
-            <div>Refenti Appartments Complex, 2nd Floor</div>
+            <div class="v_footerAddr">Refenti Appartments Complex, 2nd Floor</div>
           </div>
         </div>
       </section>
@@ -601,9 +618,7 @@
         <div class="digaf-header">
           <div class="digaf-brand-mark">
             <div class="digaf-bars" aria-hidden="true">
-              <span class="b1"></span>
-              <span class="b2"></span>
-              <span class="b3"></span>
+              <span class="b1"></span><span class="b2"></span><span class="b3"></span>
             </div>
             <div class="digaf-wordmark">Digaf<sup>TM</sup></div>
           </div>
@@ -615,11 +630,14 @@
         </div>
         <div class="page-body">
           <div class="doc-heading">የተበዳሪው ተያዥ</div>
-          <p>የዋስትና ውል ይህ የብድር ውል በዋስትና ሰጪዎች አቶ/ወ/ሮ/ሪት <span id="v_guarantor"></span></p>
-          <p>1.1. እኔ ሙሉ ስሜ አቶ/ወ/ሮ/ሪት <span id="v_guarantor1_1"></span> የተባልኩ በብድር ውሉ ላይ ለተጠቀሱት ተበዳሪ <span id="v_borrower4"></span> ከድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ በዚህ ውል ለተበደሩት የገንዘብ መጠን በፍላጎቴ ዋስ መሆኔን ተስማምቼ ፈርሜአለሁ፡፡</p>
+          <p>የዋስትና ውል ይህ የብድር ውል በዋስትና ሰጪዎች <span class="v_titlePrefix">አቶ/ው/ሮ/ሪት</span> <span id="v_guarantor"></span></p>
+          <p>አድራሻ፡ <span id="v_gAddress"></span></p>
+          <p>ስልክ ቁጥር <span id="v_gPhone"></span> የመታወቂያ/ቁጥር <span id="v_gId"></span></p>
+          <p>የመስሪያ ቦታ ፣ <span id="v_gWorkplace"></span></p>
+          <p>1.1. እኔ ሙሉ ስሜ <span class="v_titlePrefix">አቶ/ው/ሮ/ሪት</span> <span id="v_guarantor1_1"></span> <span class="v_yetebleku">የተበልኩ</span> በብድር ውሉ ላይ ለተጠቀሱት ተበዳሪ <span class="v_titlePrefix">አቶ/ወ/ሮ/ሪት</span> <span id="v_borrower4"></span> ከድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ በዚህ ውል ለተበደሩት የገንዘብ መጠን በፍላጎቴ ዋስ <span class="v_mehonanen">መሆናኔን</span> ተስማምቼ ፈርሜአለሁ፡፡</p>
           <p>1.2. ተበዳሪው በዚህ ብድር ውል ላይ የተቀመጠውን ዋና ብድር <span id="v_principal4"></span> እንዲሁም ቅጣትና ሌሎች ወጪዎችን በተጠቀሰው ሁኔታና ጊዜ አለመክፈሉን አበዳሪው ድርጅት ሲያሳውቀን ለመክፈል ተስማምተን ፈርመናል፡፡</p>
           <p>1.3. ይህ የዋስትና ውል አበዳሪውና ተበዳሪው በገቡት የብድር ውል ስምምነት መሰረት ብድሩ በሙሉ ለአበዳሪው ተመላሽ እስከሚሆን ድረስ ሊነሳ ወይም ሊሰረዝ እንደማይችል ተገንዝቤ ፈርሜአለሁ፡፡</p>
-          <div class="party-row" style="margin-top:18px;">
+          <div class="party-row" style="margin-top:16px;">
             <div class="party-col">
               <strong>የተያዥ (ዋስትና ሰጪ)</strong><br>
               ስም: <span id="v_guarantor_sig"></span><br>
@@ -628,36 +646,32 @@
             </div>
             <div class="party-col">
               <strong>የአበዳሪው ተቋም</strong><br>
-              ተወካይ ስም: [ተወካይ ስም]<br>
+              ተወካይ ስም: <span id="v_repName4"></span><br>
               ፊርማ: ___________<br>
               ቀን: ___________
             </div>
           </div>
-          <div class="witness-line" style="margin-top:14px;">የምስክሮች ሙሉ ስም &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ፊርማ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ቀን</div>
+          <div class="witness-line" style="margin-top:12px;">የምስክሮች ሙሉ ስም &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="v_sigWord">ፈርማ</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ቀን</div>
           <div class="witness-line">1. ______________________ &nbsp; ____________ &nbsp; ____________</div>
           <div class="witness-line">2. ______________________ &nbsp; ____________ &nbsp; ____________</div>
         </div>
         <div class="digaf-footer">
           <div class="digaf-footer-left">
-            <div>+251 112 787 390</div>
-            <div>+251 112 782 252</div>
-            <div>www.digaf.et</div>
+            <div>+251 112 787 390</div><div>+251 112 782 252</div><div>www.digaf.et</div>
           </div>
           <div class="digaf-footer-right">
             <div>Addis Ababa, Ethiopia Bole W.12,</div>
-            <div>Refenti Appartments Complex, 2nd Floor</div>
+            <div class="v_footerAddr">Refenti Appartments Complex, 2nd Floor</div>
           </div>
         </div>
       </section>
 
-      <!-- Page 5 (Collateral Loans only - Exact Word Structure) -->
+      <!-- Page 5 (Collateral Loans only) -->
       <section class="word-page collateral-only" data-page="5">
         <div class="digaf-header">
           <div class="digaf-brand-mark">
             <div class="digaf-bars" aria-hidden="true">
-              <span class="b1"></span>
-              <span class="b2"></span>
-              <span class="b3"></span>
+              <span class="b1"></span><span class="b2"></span><span class="b3"></span>
             </div>
             <div class="digaf-wordmark">Digaf<sup>TM</sup></div>
           </div>
@@ -671,14 +685,14 @@
           <div class="doc-heading" id="v_colTitle">የማይንቀሳቀስ ንብረት መያዣ ውል ስምምነት</div>
           <p>አበዳሪ፡- ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ የ [ድሬዳዋ] ቅርንጫፍ ጽ/ቤት</p>
           <p>አድራሻ፡ ክልል [ድሬዳዋ] ክ/ከተማ [ድሬዳዋ] ወረዳ [2] የቤ/ቁ [አዲስ]</p>
-          <p>ተበዳሪ፡- ሙሉ ስም አቶ/ወ/ሮ/ሪት <span id="v_borrower5"></span></p>
-          <p>አድራሻ፡ ክልል <span id="v_address5"></span> የቤ/ቁ [አዲስ]</p>
+          <p>ተበዳሪ፡- ሙሉ ስም <span class="v_titlePrefix">አቶ/ወ/ሮ/ሪት</span> <span id="v_borrower5"></span></p>
+          <p>አድራሻ፡ <span id="v_address5"></span> የቤ/ቁ <span id="v_houseNo5"></span></p>
           <p>ስልክ ቁጥር <span id="v_phone5"></span> ቲን/ግብር መክፈያ/ቁጥር <span id="v_tin5"></span></p>
-          <p>የመስሪያ ቤት ስም [የግል] ቅርንጫፍ [ድሬዳዋ]</p>
-          <p>አስያዥ፡- ሙሉ ስም አቶ/ወ/ሮ/ት [አስያዥ ሙሉ ስም]</p>
-          <p>አድራሻ፡ ክልል [ድሬዳዋ] ክ/ከተማ/ዞን [ድሬዳዋ] ወረዳ [2] ቀበሌ [2] የቤ/ቁ [አዲስ]</p>
-          <p>ስልክ ቁጥር [ስልክ ቁጥር] ቲን/ግብር መክፈያ/ቁጥር [ቲን ቁጥር]</p>
-          <p>የመስሪያ ቤት ስም [የመስሪያ ቤት ስም] ቅርንጫፍ [ድሬዳዋ]</p>
+          <p>የመስሪያ ቤት ስም <span id="v_workplace5"></span></p>
+          <p>አስያዥ፡- ሙሉ ስም <span class="v_pledgorPrefix">አቶወ/ሮ/ት</span> <span id="v_pledgor5"></span></p>
+          <p>አድራሻ፡ <span id="v_pAddress5"></span></p>
+          <p><span id="v_pContact5"></span></p>
+          <p>የመስሪያ ቤት ስም <span id="v_pWorkplace5"></span></p>
           <div class="doc-heading">የውሉ ዝርዝር መግለጫ</div>
           <p id="v_colP1"></p>
           <p id="v_colP2"></p>
@@ -688,13 +702,11 @@
         </div>
         <div class="digaf-footer">
           <div class="digaf-footer-left">
-            <div>+251 112 787 390</div>
-            <div>+251 112 782 252</div>
-            <div>www.digaf.et</div>
+            <div>+251 112 787 390</div><div>+251 112 782 252</div><div>www.digaf.et</div>
           </div>
           <div class="digaf-footer-right">
             <div>Addis Ababa, Ethiopia Bole W.12,</div>
-            <div>Refenti Appartments Complex, 2nd Floor</div>
+            <div class="v_footerAddr">Refenti Appartments Complex, 2nd Floor</div>
           </div>
         </div>
       </section>
@@ -704,9 +716,7 @@
         <div class="digaf-header">
           <div class="digaf-brand-mark">
             <div class="digaf-bars" aria-hidden="true">
-              <span class="b1"></span>
-              <span class="b2"></span>
-              <span class="b3"></span>
+              <span class="b1"></span><span class="b2"></span><span class="b3"></span>
             </div>
             <div class="digaf-wordmark">Digaf<sup>TM</sup></div>
           </div>
@@ -720,7 +730,7 @@
           <div class="party-row">
             <div class="party-col">
               <strong>ስለ አበዳሪ</strong><br>
-              ስም: [ተወካይ ስም]<br>
+              ስም: <span id="v_repName6"></span><br>
               ፊርማ: ___________<br>
               ቀን: ___________
             </div>
@@ -732,7 +742,7 @@
             </div>
             <div class="party-col">
               <strong>ስለ አስያዥ</strong><br>
-              ስም: [አስያዥ ስም]<br>
+              ስም: <span id="v_pledgor6"></span><br>
               ፊርማ: ___________<br>
               ቀን: ___________
             </div>
@@ -743,13 +753,11 @@
         </div>
         <div class="digaf-footer">
           <div class="digaf-footer-left">
-            <div>+251 112 787 390</div>
-            <div>+251 112 782 252</div>
-            <div>www.digaf.et</div>
+            <div>+251 112 787 390</div><div>+251 112 782 252</div><div>www.digaf.et</div>
           </div>
           <div class="digaf-footer-right">
             <div>Addis Ababa, Ethiopia Bole W.12,</div>
-            <div>Refenti Appartments Complex, 2nd Floor</div>
+            <div class="v_footerAddr">Refenti Appartments Complex, 2nd Floor</div>
           </div>
         </div>
       </section>
@@ -758,66 +766,85 @@
 
   <script>
     const META = {
-      minda365: { pages: 4, label: "ምንዳ 365", title: "የደሞዝ ጥሪት ብድር ውል", colType: "የደሞዝ", rate: 24, servicePct: 9, insPct: 5, fixedStamp: 5, collateral: false },
-      muya365: { pages: 4, label: "ሙያ 365", title: "የንግድ ማስፋፊያ ብድር ውል", colType: "የደሞዝ ዋስትና", rate: 32, servicePct: 9, insPct: 5, fixedStamp: 5, collateral: false },
-      house: { pages: 6, label: "ሙያ ኮላተራል", title: "የንግድ ማስፋፊያ ብድር ውል", colType: "የቤት ካርታ", rate: 32, servicePct: 10, insPct: 0, fixedStamp: null, collateral: true },
-      car: { pages: 6, label: "ሙያ ኮላተራል", title: "የንግድ ማስፋፊያ ብድር ውል", colType: "ተሸከርካሪ", rate: 32, servicePct: 10, insPct: 0, fixedStamp: null, collateral: true }
+      minda365: { pages: 4, label: "ምንዳ 365", title: "የደሞዝ ጥሪት ብድር ውል", colType: "የደሞዝ", rate: 24, servicePct: 9, insPct: 5, fixedStamp: 5, collateral: false, hasAuction: false },
+      muya365:  { pages: 4, label: "ሙያ 365", title: "የንግድ ማስፋፊያ ብድር ውል", colType: "የደሞዝ ዋስትና", rate: 32, servicePct: 9, insPct: 5, fixedStamp: 5, collateral: false, hasAuction: true },
+      house:    { pages: 6, label: "ሙያ ኮላተራል", title: "የንግድ ማስፋፊያ ብድር ውል", colType: "የቤት ካርታ", rate: 32, servicePct: 10, insPct: 0, fixedStamp: null, collateral: true, hasAuction: true },
+      car:      { pages: 6, label: "ሙያ ኮላተራል", title: "የንግድ ማስፋፊያ ብድር ውል", colType: "ተሸከርካሪ", rate: 32, servicePct: 10, insPct: 0, fixedStamp: null, collateral: true, hasAuction: true }
     };
+
+    const EXPECTED_MAIN_ARTICLES = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.8", "1.9", "1.10"];
+    const EXPECTED_GUARANTOR_ARTICLES = ["1.1", "1.2", "1.3"];
+    let simulateMissing17 = false;
 
     const fmt = (n) => Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-    const EXPECTED_ARTICLES = ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"];
-    let simulateMissing17 = false;
-
-    function checkMissingArticles() {
+    function auditSections() {
       const key = document.getElementById("productSelect").value;
       const m = META[key];
-      const page2Body = document.querySelector('.word-page[data-page="2"] .page-body');
-      const rawText = page2Body ? page2Body.innerText : "";
 
-      const found = new Set();
-      const matches = rawText.matchAll(/\b(1\.(?:10|[1-9]))\./g);
-      for (const match of matches) {
-        found.add(match[1]);
+      const page2Text = document.querySelector('.word-page[data-page="2"] .page-body')?.innerText || "";
+      const page4Text = document.querySelector('.word-page[data-page="4"] .page-body')?.innerText || "";
+
+      const foundMain = new Set([...page2Text.matchAll(/\b(1\.(?:10|[1-9]))\./g)].map((x) => x[1]));
+      if (simulateMissing17) foundMain.delete("1.7");
+
+      const expectedMain = m.hasAuction
+        ? ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"]
+        : EXPECTED_MAIN_ARTICLES;
+      const missingMain = expectedMain.filter((a) => !foundMain.has(a));
+
+      const foundGuar = new Set([...page4Text.matchAll(/\b(1\.[1-3])\./g)].map((x) => x[1]));
+      const missingGuar = EXPECTED_GUARANTOR_ARTICLES.filter((a) => !foundGuar.has(a));
+
+      const missingCol = [];
+      if (m.collateral) {
+        for (let i = 1; i <= 5; i++) {
+          const el = document.getElementById(`v_colP${i}`);
+          if (!el || !el.textContent.trim()) missingCol.push(`P${i}`);
+        }
       }
 
-      if (simulateMissing17) {
-        found.delete("1.7");
-      }
-
-      const missing = EXPECTED_ARTICLES.filter((art) => !found.has(art));
       const bar = document.getElementById("articleAuditBar");
       const summary = document.getElementById("articleAuditSummary");
       const chips = document.getElementById("articleAuditChips");
-
       bar.classList.remove("warn", "ok");
-      if (missing.length === 0) {
+
+      const issues = [];
+      if (missingMain.length) issues.push(`Main: ${missingMain.join(", ")}`);
+      if (missingGuar.length) issues.push(`Guarantor: ${missingGuar.join(", ")}`);
+      if (missingCol.length) issues.push(`Collateral: ${missingCol.join(", ")}`);
+
+      if (issues.length === 0) {
         bar.classList.add("ok");
-        summary.innerHTML = `<strong>Articles Check (${m.label}):</strong> All articles 1.1–1.10 present.`;
+        summary.innerHTML = `<strong>Audit (${m.label}):</strong> Main (${expectedMain[0]}–${expectedMain[expectedMain.length - 1]}), Guarantor (1.1–1.3)${m.collateral ? ", Collateral (P1–P5)" : ""} all complete.`;
       } else {
         bar.classList.add("warn");
-        const note = (!m.collateral && missing.includes("1.7"))
-          ? " (expected on non-collateral salary/expansion forms unless added)"
-          : "";
-        summary.innerHTML = `<strong>Missing Articles Check (${m.label}):</strong> Missing <strong>${missing.join(", ")}</strong>${note}.`;
+        summary.innerHTML = `<strong>Audit Warning (${m.label}):</strong> Missing ${issues.join(" | ")}.`;
       }
 
-      chips.innerHTML = EXPECTED_ARTICLES.map((art) => {
-        const isMissing = missing.includes(art);
-        const mark = isMissing ? "✕" : "✓";
-        const title = isMissing ? `Missing ${art}` : `Present ${art}`;
-        return `<span class="audit-chip" title="${title}">${mark} ${art}</span>`;
-      }).join("");
+      const chipList = [
+        ...expectedMain.map((a) => ({ label: `§${a}`, ok: !missingMain.includes(a) })),
+        ...EXPECTED_GUARANTOR_ARTICLES.map((a) => ({ label: `G${a}`, ok: !missingGuar.includes(a) })),
+        ...(m.collateral ? [1, 2, 3, 4, 5].map((i) => ({ label: `P${i}`, ok: !missingCol.includes(`P${i}`) })) : [])
+      ];
 
-      return missing;
+      chips.innerHTML = chipList
+        .map((c) => `<span class="audit-chip">${c.ok ? "✓" : "✕"} ${c.label}</span>`)
+        .join("");
+
+      return { missingMain, missingGuar, missingCol };
     }
 
     function updateAll() {
       const key = document.getElementById("productSelect").value;
       const m = META[key];
+      const norm = document.getElementById("normalizeSpellingToggle").checked;
 
       document.querySelectorAll(".collateral-only").forEach((el) => el.classList.toggle("hidden", !m.collateral));
-      document.querySelectorAll("[data-col]").forEach((el) => (el.style.display = el.dataset.col === key ? "block" : "none"));
+      document.querySelectorAll("[data-col]").forEach((el) => {
+        const show = el.dataset.col === "all" ? m.collateral : el.dataset.col === key;
+        el.style.display = show ? "block" : "none";
+      });
       document.getElementById("pageCountBadge").textContent = `${m.pages} Pages`;
 
       const p = parseFloat(document.getElementById("f_principal").value) || 0;
@@ -837,21 +864,51 @@
       const interest = Math.max(0, monthly * months - p);
 
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const setClass = (cls, v) => document.querySelectorAll(`.${cls}`).forEach((el) => (el.textContent = v));
+
       const date = document.getElementById("f_date").value;
+      const dueDate = document.getElementById("f_dueDate").value;
       const borrower = document.getElementById("f_borrower").value;
       const address = document.getElementById("f_address").value;
+      const houseNo = document.getElementById("f_houseNo").value;
       const phone = document.getElementById("f_phone").value;
       const idNum = document.getElementById("f_id").value;
       const tin = document.getElementById("f_tin").value;
+      const workplace = document.getElementById("f_workplace").value;
+      const officer = document.getElementById("f_officer").value;
+      const repName = document.getElementById("f_repName").value;
+      const principalWords = document.getElementById("f_principalWords").value;
       const bank = document.getElementById("f_bank").value;
+
       const guarantor = document.getElementById("f_guarantor").value;
+      const gAddress = document.getElementById("f_gAddress").value;
+      const gPhone = document.getElementById("f_gPhone").value;
+      const gId = document.getElementById("f_gId").value;
+      const gWorkplace = document.getElementById("f_gWorkplace").value;
+
+      const pledgor = document.getElementById("f_pledgor").value;
+      const pAddress = document.getElementById("f_pAddress").value;
+      const pContact = document.getElementById("f_pContact").value;
+      const pWorkplace = document.getElementById("f_pWorkplace").value;
+
+      setClass("v_titlePrefix", norm ? "አቶ/ወ/ሮ/ሪት" : "አቶ/ው/ሮ/ሪት");
+      setClass("v_pledgorPrefix", norm ? "አቶ/ወ/ሮ/ሪት" : "አቶወ/ሮ/ት");
+      setClass("v_ethiopia", norm ? "ኢትዮጵያ" : "ኢትዮጲያ");
+      setClass("v_sigWord", norm ? "ፊርማ" : "ፈርማ");
+      setClass("v_yetebleku", norm ? "የተባልኩ" : "የተበልኩ");
+      setClass("v_mehonanen", norm ? "መሆኔን" : "መሆናኔን");
+      setClass("v_footerAddr", norm ? "Refenti Apartments Complex, 2nd Floor" : "Refenti Appartments Complex, 2nd Floor");
 
       set("v_date", date); set("v_date2", date);
+      set("v_houseNo", houseNo); set("v_houseNo2", houseNo); set("v_houseNo5", houseNo);
       set("v_borrower", borrower); set("v_borrower_sig1", borrower); set("v_borrower2", borrower);
       set("v_borrower3", borrower); set("v_borrower4", borrower); set("v_borrower5", borrower); set("v_borrower6", borrower);
       set("v_address", address); set("v_address2", address); set("v_address5", address);
       set("v_phone", phone); set("v_phone2", phone); set("v_phone5", phone);
       set("v_id", idNum); set("v_tin", tin); set("v_tin5", tin);
+      set("v_workplace5", workplace); set("v_officer", officer);
+      set("v_repName3", repName); set("v_repName4", repName); set("v_repName6", repName);
+      set("v_principalWords", principalWords);
       set("v_product", m.label); set("v_collateralType", m.colType);
       set("v_contractTitle", m.title); set("v_months", months); set("v_months2", months); set("v_months2b", months);
 
@@ -861,28 +918,45 @@
       set("v_insClause", m.insPct > 0 ? `የብድር ኢንሹራንስ ${m.insPct}% ብር ${fmt(ins)} ` : "");
       set("v_stamp", fmt(stamp)); set("v_drf", fmt(drf)); set("v_totalDed", fmt(ded));
       set("v_rate", (rate * 100).toFixed(0)); set("v_interest", fmt(interest)); set("v_monthly", fmt(monthly));
-      set("v_bank", bank);
-      set("v_guarantor", guarantor); set("v_guarantor1_1", guarantor); set("v_guarantor_sig", guarantor);
 
-      set("v_auctionClause", m.collateral
-        ? "1.7. ከተበዳሪው የሚፈለገውን ወርሃዊ ክፍያ ለተከታታይ ሁለት ወር ካልከፈለ የመጨረሻ ማስጠንቀቂያ በመስጠት በፍ/ብ/ሕ/ቁ አንቀፅ 2854 መሰረት ለብድር ውሉ የተያዘውን ዋስትና አበዳሪው ተቋም ሙሉ በሙሉ ንብረቱን በጨረታ የመሸጥ መብቱ የተጠበቀ ነው፡፡"
-        : "");
+      const unpaidWord = norm ? "እንዳልተከፈለ" : "እዳልተከፈለ";
+      const customerWord = norm ? "ደንበኛው" : "ደምበኛው";
+      const lawWord = norm ? "በሕግ" : "በህግ";
+
+      if (m.hasAuction) {
+        const warnWord = norm ? "ማስጠንቀቂያ" : "ማስጠንቀቅያ";
+        set("v_auctionClause", `1.7. ከተበዳሪው የሚፈለገውን ወርሃዊ ክፍያ ለተከታታይ ሁለት ወር ካልከፈለ የመጨረሻ ${warnWord} በመስጠት በፍ/ብ/ሕ/ቁ አንቀፅ 2854 መሰረት ለብድር ውሉ የተያዘውን ዋስትና አበዳሪው ተቋም ሙሉ በሙሉ ንብረቱን በጨረታ የመሸጥ መብቱ የተጠበቀ ነው፡፡`);
+        set("v_clause18", `1.8. ተበዳሪው ከላይ የተጠቀሰውን የአገልግሎት ክፍያ እና የብድር ኢንሹራንስ ከብድሩ ተቀንሶ ቀሪው በ${bank} አካውንት ቁጥር ገቢ እንዲደረግለት ተስማምቷል፡፡`);
+        set("v_clause19", `1.9. ደንበኛው ማንኛውንም ክፍያ ሲፈጽም የድርጅቱን የባንክ አካውንት ብቻ መጠቀም አለበት ነገር ግን ይህ ባይሆን በደንበኛው ስም የተመዘገበው ብድር ${unpaidWord} ይቆጠራል፡፡`);
+        set("v_clause110", `1.10. ይህ የብድር ውል በፍ/ብ/ሕ/ቁ 1731 እና 2005 መሰረት የጸና ውል ነው፡፡`);
+      } else {
+        set("v_auctionClause", `1.7. ተበዳሪው ከላይ የተጠቀሰውን የአገልግሎት ክፍያ እና የብድር ኢንሹራንስ ከብድሩ ተቀንሶ ቀሪው በ${bank} አካውንት ቁጥር ገቢ እንዲደረግለት ተስማምቷል፡፡`);
+        set("v_clause18", `1.8. ደንበኛው ማንኛውንም ክፍያ ሲፈጽም የድርጅቱን የባንክ አካውንት ብቻ መጠቀም አለበት ነገር ግን ይህ ባይሆን በደንበኛው ስም የተመዘገበው ብድር ${unpaidWord} ይያዛል፡፡`);
+        set("v_clause19", `1.9. ይህ የብድር ውል በፍ/ብ/ሕ/ቁ 1731 እና 2005 መሰረት የጸና ውል ነው፡፡`);
+        set("v_clause110", "");
+      }
+
+      set("v_guarantor", guarantor); set("v_guarantor1_1", guarantor); set("v_guarantor_sig", guarantor);
+      set("v_gAddress", gAddress); set("v_gPhone", gPhone); set("v_gId", gId); set("v_gWorkplace", gWorkplace);
+
+      set("v_pledgor5", pledgor); set("v_pledgor6", pledgor);
+      set("v_pAddress5", pAddress); set("v_pContact5", pContact); set("v_pWorkplace5", pWorkplace);
 
       if (key === "house") {
         const cardInfo = document.getElementById("f_cardInfo").value;
         set("v_colTitle", "የማይንቀሳቀስ ንብረት መያዣ ውል ስምምነት");
-        set("v_colP1", `አበዳሪ ለተበዳሪ በዛሬው ቀን ${date} እ.አ.አ ፤ ብር ${pDisp} አበድሯቸዋል፡፡ የብድር ገንዘቡንም በጠቅላላው፡ በ${bank} ገቢ መደረጉን ተዋዋዮች አረጋግጠዋል፡፡`);
-        set("v_colP2", `ተበዳሪ ከላይ የተገለጸውን የብድር ገንዘብ ወለድ እና የአገልግሎት ክፍያን ጨምሮ በጠቅላላ በቀን በ [ቀን/ወር/ዓ.ም] እ.አ.አ አጠቃለው ለአበዳሪ ለመመለስ ግዴታ መግባታቸውን በፊርማቸው ያረጋግጣሉ፡፡`);
-        set("v_colP3", `አበዳሪ ከላይ ለተገለጸው የብድር ገንዘብ አመላለስ ዋስትና ይሆን ዘንድ (የማይንቀሳቀስ ንብረት) በ ${guarantor} ስም ተመዝግቦ የሚገኘውን እና ${cardInfo} በፍ/ብሔር ሕግ ቁጥር 3045 ፤ 3041 መሰረት በዋስትና ለመያዝ ተዋዋዮች ተስማምተዋል፡፡ በዋስትና የተያዘው ቤት ካርታ እና የግብር ሰነዶችን ተበዳሪ ፡ ለአበዳሪ አስረክበዋል፡፡`);
-        set("v_colP4", `ደምበኛው የተበደረውን ገንዘብ ለማቻቻል በዋስትና ያስያዘው ንብረት ጠቅላላ የብድሩን ገንዘብ ለማስመለስ በቂ ሆኖ ባይገኝ አበዳሪው ተቋም በተበዳሪው ስም ተመዝግቦ የሚገኝ ማንኛውም አይነት ንብረት ተጠቅሞ የብድሩን ገንዘብ የማስመለስ መብቱ በህግ የተጠበቀ ነው።`);
+        set("v_colP1", `አበዳሪ ለተበዳሪ በዛሬው ቀን ${date} እ.አ.አ ፤ ብር ${pDisp} /${principalWords}/ አበድሯቸዋል፡፡ የብድር ገንዘቡንም በጠቅላላው፡ በ${bank} በተበዳሪ የባንክ ሂሳብ ቁጥር ገቢ መደረጉን ተዋዋዮች አረጋግጠዋል፡፡`);
+        set("v_colP2", `ተበዳሪ ከላይ የተገለጸውን የብድር ገንዘብ ወለድ እና የአገልግሎት ክፍያን ጨምሮ በጠቅላላ በቀን በ ${dueDate} እ.አ.አ አጠቃለው ለአበዳሪ ለመመለስ ግዴታ መግባታቸውን በፊርማቸው ያረጋግጣሉ፡፡`);
+        set("v_colP3", `አበዳሪ ከላይ ለተገለጸው የብድር ገንዘብ አመላለስ ዋስትና ይሆን ዘንድ (የማይንቀሳቀስ ንብረት) በ ${pledgor} ስም ተመዝግቦ የሚገኘውን እና በ${cardInfo} በፍ/ብሔር ሕግ ቁጥር 3045 ፤ 3041 መሰረት በዋስትና ለመያዝ ተዋዋዮች ተስማምተዋል፡፡ በዋስትና የተያዘው ቤት ካርታ እና የግብር ሰነዶችን ተበዳሪ ፡ ለአበዳሪ አስረክበዋል፡፡`);
+        set("v_colP4", `${customerWord} የተበደረውን ገንዘብ ለማቻቻል በዋስትና ያስያዘው ንብረት ጠቅላላ የብድሩን ገንዘብ ለማስመለስ በቂ ሆኖ ባይገኝ አበዳሪው ተቋም በተበዳሪው ስም ተመዝግቦ የሚገኝ ማንኛውም አይነት ንብረት ተጠቅሞ የብድሩን ገንዘብ የማስመለስ መብቱ ${lawWord} የተጠበቀ ነው።`);
         set("v_colP5", `ይህ ውል በፍ/ብሔር ሕግ ቁጥር 3045 ፤ 3041 ፤ 1731 ፤ 2005 መሰረት የተደረገ የብድር መያዣ ውል ስምምነት ነው፡፡`);
       } else if (key === "car") {
         const carInfo = document.getElementById("f_carInfo").value;
         set("v_colTitle", "የመኪና መያዣ ውል ስምምነት");
-        set("v_colP1", `አበዳሪ ለተበዳሪ በዛሬው ቀን ${date} እ.አ.አ ፤ ${pDisp} /[በፊደል ብር ብቻ]/ አበድሯቸዋል፡፡ የብድር ገንዘቡንም በጠቅላላው፡ በ ${bank} ገቢ መደረጉን ተዋዋዮች አረጋግጠዋል፡፡`);
-        set("v_colP2", `ተበዳሪ ከላይ የተገለጸውን የብድር ገንዘብ ወለድ እና የአገልግሎት ክፍያን ጨምሮ በጠቅላላ በ [ቀን/ወር/ዓ.ም] እ.አ.አ አጠቃለው ለአበዳሪ ለመመለስ ግዴታ መግባታቸውን በፊርማቸው ያረጋግጣሉ፡፡`);
-        set("v_colP3", `አበዳሪ ከላይ ለተገለጸው የብድር ገንዘብ አመላለስ ዋስትና ይሆን ዘንድ በ ${guarantor} ስም ተመዝግቦ የሚገኘውን እና ${carInfo} ተሽከርካሪ በፍ/ብሔር ሕግ ቁጥር 2825 ፤ 2829 መሰረት በዋስትና ለመያዝ ተዋዋዮች ተስማምተዋል፡፡ በዋስትና የተያዘው ተሽከርካሪ ኦሪጅናል ሊብሬ እና የግብር ሰነዶችን አስያዥ ለአበዳሪ አስረክበዋል፡፡`);
-        set("v_colP4", `ደምበኛው በዋስትና ያስያዘው ንብረት ጠቅላላ የብድሩን ገንዘብ ለማስመለስ በቂ ሆኖ ባይገኝ አበዳሪው ተቋም በተበዳሪው ስም ተመዝግቦ የሚገኝ ማንኛውም አይነት ንብረት ተጠቅሞ የብድሩን ገንዘብ የማስመለስ መብቱ በህግ የተጠበቀ ነው።`);
+        set("v_colP1", `አበዳሪ ለተበዳሪ በዛሬው ቀን ${date} እ.አ.አ ፤ ${pDisp} /${principalWords}/ አበድሯቸዋል፡፡ የብድር ገንዘቡንም በጠቅላላው፡ በ ${bank} በተበዳሪ የባንክ ሂሳብ ቁጥር ገቢ መደረጉን ተዋዋዮች አረጋግጠዋል፡፡`);
+        set("v_colP2", `ተበዳሪ ከላይ የተገለጸውን የብድር ገንዘብ ወለድ እና የአገልግሎት ክፍያን ጨምሮ በጠቅላላ በ ${dueDate} እ.አ.አ አጠቃለው ለአበዳሪ ለመመለስ ግዴታ መግባታቸውን በፊርማቸው ያረጋግጣሉ፡፡`);
+        set("v_colP3", `አበዳሪ ከላይ ለተገለጸው የብድር ገንዘብ አመላለስ ዋስትና ይሆን ዘንድ በ ${pledgor} ስም ተመዝግቦ የሚገኘውን እና ${carInfo} ተሽከርካሪ በፍ/ብሔር ሕግ ቁጥር 2825 ፤ 2829 መሰረት በዋስትና ለመያዝ ተዋዋዮች ተስማምተዋል፡፡ በዋስትና የተያዘው ተሽከርካሪ ኦሪጅናል ሊብሬ እና የግብር ሰነዶችን አስያዥ ለአበዳሪ አስረክበዋል፡፡`);
+        set("v_colP4", `${customerWord} በዋስትና ያስያዘው ንብረት ጠቅላላ የብድሩን ገንዘብ ለማስመለስ በቂ ሆኖ ባይገኝ አበዳሪው ተቋም በተበዳሪው ስም ተመዝግቦ የሚገኝ ማንኛውም አይነት ንብረት ተጠቅሞ የብድሩን ገንዘብ የማስመለስ መብቱ ${lawWord} የተጠበቀ ነው።`);
         set("v_colP5", `ይህ ውል በፍ/ብሔር ሕግ ቁጥር 2825 ፤ 2829 ፤ 1731 ፤ 2005 መሰረት የተደረገ የገንዘብ ብድር መያዣ ውል ስምምነት ነው፡፡`);
       }
 
@@ -890,7 +964,7 @@
         `ጠቅላላ ተቀናሽ: <strong>${fmt(ded)}</strong><br>` +
         `ወርሃዊ ክፍያ: <strong>${fmt(monthly)}</strong>`;
 
-      checkMissingArticles();
+      auditSections();
     }
 
     document.querySelectorAll("input, select").forEach((el) => {
@@ -908,40 +982,60 @@
     document.getElementById("checkArticlesBtn").addEventListener("click", () => {
       const key = document.getElementById("productSelect").value;
       const m = META[key];
-      const currentMissing = checkMissingArticles();
+      const res = auditSections();
+      const allMissing = [...res.missingMain, ...res.missingGuar, ...res.missingCol];
 
-      if (currentMissing.length > 0) {
-        alert(`Missing articles in ${m.label}: ${currentMissing.join(", ")}`);
+      if (allMissing.length > 0) {
+        alert(`Audit issues in ${m.label}:\nMain: ${res.missingMain.join(", ") || "OK"}\nGuarantor: ${res.missingGuar.join(", ") || "OK"}\nCollateral: ${res.missingCol.join(", ") || "OK"}`);
         return;
       }
 
-      const auctionEl = document.getElementById("v_auctionClause");
-      const prevText = auctionEl.textContent;
-      simulateMissing17 = true;
-      auctionEl.textContent = "";
-      const demoMissing = checkMissingArticles();
-      alert(`Example check: simulated missing article ${demoMissing.join(", ")} (e.g., 1.7). Restoring contract clause.`);
-      simulateMissing17 = false;
-      auctionEl.textContent = prevText;
-      checkMissingArticles();
+      if (m.hasAuction) {
+        const auctionEl = document.getElementById("v_auctionClause");
+        const prevText = auctionEl.textContent;
+        simulateMissing17 = true;
+        auctionEl.textContent = "";
+        const demo = auditSections();
+        alert(`Demo check: simulated missing ${demo.missingMain.join(", ")} on Page 2. Restoring clause.`);
+        simulateMissing17 = false;
+        auctionEl.textContent = prevText;
+        auditSections();
+      }
     });
 
     document.getElementById("resetBlankBtn").addEventListener("click", () => {
       document.getElementById("f_date").value = "[ቀን/ወር/ዓ.ም]";
+      document.getElementById("f_dueDate").value = "[ቀን/ወር/ዓ.ም]";
       document.getElementById("f_borrower").value = "[ተበዳሪ ሙሉ ስም]";
-      document.getElementById("f_address").value = "[ድሬዳዋ] ክ/ከተማ ወረዳ [2] ቀበሌ [አዲስ]";
+      document.getElementById("f_address").value = "[ድሬዳዋ] ክ/ከተማ ወረዳ [2] ቀበሌ [2]";
+      document.getElementById("f_houseNo").value = "አዲስ";
       document.getElementById("f_phone").value = "[ስልክ ቁጥር]";
       document.getElementById("f_id").value = "[መታወቂያ/ፋይዳ ቁጥር]";
       document.getElementById("f_tin").value = "[ቲን ቁጥር]";
+      document.getElementById("f_workplace").value = "[የግል] ቅርንጫፍ [ድሬዳዋ]";
+      document.getElementById("f_officer").value = "ደረጀ ሰለሞን";
+      document.getElementById("f_repName").value = "[ተወካይ ስም]";
       document.getElementById("f_principal").value = "0";
+      document.getElementById("f_principalWords").value = "[በፊደል ብር ብቻ]";
       document.getElementById("f_months").value = "12";
       document.getElementById("f_bank").value = "[ንግድ ባንክ] - [1000XXXXXXXXX]";
       document.getElementById("f_guarantor").value = "[የዋስትና ሰጪ ሙሉ ስም]";
+      document.getElementById("f_gAddress").value = "ክልል [ድሬዳዋ] ክ/ከተማ/ዞን [ድሬዳዋ] ወረዳ [ወረዳ] ቀበሌ [ቀበሌ] የቤ/ቁ [የቤ/ቁ]";
+      document.getElementById("f_gPhone").value = "[ስልክ ቁጥር]";
+      document.getElementById("f_gId").value = "[መታወቂያ ቁጥር]";
+      document.getElementById("f_gWorkplace").value = "[የመስሪያ ቦታ]";
+      document.getElementById("f_pledgor").value = "[አስያዥ ሙሉ ስም]";
+      document.getElementById("f_pAddress").value = "ክልል [ድሬዳዋ] ክ/ከተማ/ዞን [ድሬዳዋ] ወረዳ [2] ቀበሌ [2] የቤ/ቁ [አዲስ]";
+      document.getElementById("f_pContact").value = "ስልክ ቁጥር [ስልክ ቁጥር] ቲን/ግብር መክፈያ/ቁጥር [ቲን ቁጥር]";
+      document.getElementById("f_pWorkplace").value = "[የመስሪያ ቤት ስም] ቅርንጫፍ [ድሬዳዋ]";
       updateAll();
     });
 
     document.getElementById("saveDraftBtn").addEventListener("click", () => {
-      const data = { product: document.getElementById("productSelect").value };
+      const data = {
+        product: document.getElementById("productSelect").value,
+        normalizeSpelling: document.getElementById("normalizeSpellingToggle").checked
+      };
       document.querySelectorAll("aside input").forEach((i) => (data[i.id] = i.value));
       localStorage.setItem("digaf_word_draft", JSON.stringify(data));
       alert("Draft saved.");
@@ -952,6 +1046,9 @@
       if (!raw) return alert("No saved draft found.");
       const data = JSON.parse(raw);
       if (data.product) document.getElementById("productSelect").value = data.product;
+      if (typeof data.normalizeSpelling === "boolean") {
+        document.getElementById("normalizeSpellingToggle").checked = data.normalizeSpelling;
+      }
       Object.entries(data).forEach(([k, v]) => { const el = document.getElementById(k); if (el) el.value = v; });
       updateAll();
     });
