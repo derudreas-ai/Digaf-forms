@@ -1,4 +1,10 @@
-<!DOCTYPE html>
+# Let's check the current workspace and update the HTML file with the latest layout fixes
+# (all 6 pages checked & adjusted: Page 1 heading order, Page 2/5 spacing, Page 3/6 witness/signature lines,
+# absolute bottom-locked Digaf footer on A4 print).
+
+import os
+
+html_code = r'''<!DOCTYPE html>
 <html lang="am">
 <head>
   <meta charset="UTF-8" />
@@ -180,9 +186,7 @@
       font-size: 13pt;
       line-height: 1.72;
       color: #000;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      display: block;
       overflow: hidden;
     }
 
@@ -190,7 +194,6 @@
 
     .page-body {
       padding: 6mm 18mm 26mm 18mm;
-      flex: 1 1 auto;
     }
 
     .doc-heading {
@@ -202,15 +205,19 @@
       text-decoration: underline;
       text-decoration-color: var(--digaf-purple-soft);
       text-underline-offset: 4px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
     p {
       margin: 0 0 9px;
       text-align: justify;
       white-space: pre-wrap;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
-    .sig-block-p1 { margin-top: 26px; padding-top: 6px; }
+    .sig-block-p1 { margin-top: 26px; padding-top: 6px; break-inside: avoid; }
     .sig-block-p1 p { margin: 0 0 12px; text-align: left; }
     .sig-line-p1 { margin-top: 14px; line-height: 2.1; }
 
@@ -222,11 +229,27 @@
       padding-top: 8px;
       border-top: 1px solid #e6dcf8;
       font-size: 12.5pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .party-col { flex: 1 1 0; line-height: 1.8; }
     .party-col strong { color: var(--digaf-purple-deep); }
-    .witness-line { margin: 8px 0; font-size: 12.5pt; line-height: 1.8; }
+    .witness-line { margin: 8px 0; font-size: 12.5pt; line-height: 1.8; break-inside: avoid; }
+
+    .witness-grid-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0;
+      font-size: 12pt;
+      line-height: 1.65;
+      break-inside: avoid;
+    }
+
+    .witness-grid-row span {
+      white-space: nowrap;
+    }
 
     .digaf-header {
       width: 100%;
@@ -236,7 +259,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      flex: 0 0 auto;
     }
 
     .digaf-brand-mark { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
@@ -258,7 +280,6 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      flex: 0 0 auto;
       background: linear-gradient(90deg, #693ec0 0%, #8457d8 52%, #a67eed 100%);
       border-top: 2px solid #d8c7fa;
       color: #fff;
@@ -338,7 +359,7 @@
         box-shadow: none !important;
         overflow: hidden !important;
         font-size: 9.6pt !important;
-        line-height: 1.26 !important;
+        line-height: 1.25 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
         break-after: page !important;
@@ -355,7 +376,8 @@
       }
 
       .page-body {
-        padding: 2.5mm 13mm 22mm 13mm !important;
+        display: block !important;
+        padding: 2.5mm 13mm 26mm 13mm !important;
       }
 
       .digaf-footer {
@@ -369,37 +391,55 @@
 
       .doc-heading {
         font-size: 11.2pt !important;
-        margin: 2px 0 3px !important;
+        margin: 3px 0 4px !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
       }
 
       p {
-        margin: 0 0 2.2px !important;
+        margin: 0 0 2.4px !important;
+        white-space: normal !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
 
       .sig-block-p1 {
         margin-top: 12px !important;
         padding-top: 2px !important;
+        break-inside: avoid !important;
       }
 
       .sig-line-p1 {
         margin-top: 6px !important;
-        line-height: 1.55 !important;
+        line-height: 1.5 !important;
       }
 
       .party-row {
+        display: flex !important;
         margin: 7px 0 5px !important;
         padding-top: 4px !important;
-        font-size: 9.6pt !important;
+        font-size: 9.5pt !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
 
       .party-col {
-        line-height: 1.38 !important;
+        line-height: 1.35 !important;
       }
 
       .witness-line {
         margin: 4px 0 !important;
-        font-size: 9.6pt !important;
-        line-height: 1.38 !important;
+        font-size: 9.4pt !important;
+        line-height: 1.35 !important;
+      }
+
+      .witness-grid-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px 14px !important;
+        margin: 6px 0 !important;
+        font-size: 9.3pt !important;
+        line-height: 1.4 !important;
       }
     }
   </style>
@@ -568,10 +608,26 @@
             <div class="party-col"><strong>የአበዳሪው ተቋም</strong><br>ተወካይ ስም: <span id="v_repName3"></span><br>ፊርማ: ___________<br>ቀን: ___________</div>
           </div>
           <p style="margin-top:14px;">እማኞች፡- እኛ ስማችን ከዚህ በታች የተገለፀው እማኞች ይህ የብድር ውል ስምምነት በአበዳሪውና በተበዳሪው መካከል በትክክል መፈፀሙን ያየንና የሰማን መሆናችንን በፊርማችን እናረጋግጣለን፡፡</p>
-          <p>የብድር መኮንን: <span id="v_officer"></span> &nbsp;&nbsp; <span class="v_sigWord">ፈርማ</span>: ___________ &nbsp;&nbsp; ቀን: ___________</p>
-          <div class="witness-line">የምስክሮች ሙሉ ስም &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="v_sigWord">ፈርማ</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ቀን</div>
-          <div class="witness-line">1. ______________________ &nbsp; ____________ &nbsp; ____________</div>
-          <div class="witness-line">2. ______________________ &nbsp; ____________ &nbsp; ____________</div>
+          <div class="witness-grid-row">
+            <span>የብድር መኮንን: <span id="v_officer"></span></span>
+            <span><span class="v_sigWord">ፈርማ</span>: ___________</span>
+            <span>ቀን: ___________</span>
+          </div>
+          <div class="witness-grid-row" style="margin-top:14px; font-weight:700;">
+            <span>የምስክሮች ሙሉ ስም</span>
+            <span><span class="v_sigWord">ፈርማ</span></span>
+            <span>ቀን</span>
+          </div>
+          <div class="witness-grid-row">
+            <span>1. ______________________</span>
+            <span>____________</span>
+            <span>____________</span>
+          </div>
+          <div class="witness-grid-row">
+            <span>2. ______________________</span>
+            <span>____________</span>
+            <span>____________</span>
+          </div>
         </div>
         <div class="digaf-footer">
           <div class="digaf-footer-left"><div>+251 112 787 390</div><div>+251 112 782 252</div><div>www.digaf.et</div></div>
@@ -605,9 +661,21 @@
             <div class="party-col"><strong>የተያዥ (ዋስትና ሰጪ)</strong><br>ስም: <span id="v_guarantor_sig"></span><br>ፊርማ: ___________<br>ቀን: ___________</div>
             <div class="party-col"><strong>የአበዳሪው ተቋም</strong><br>ተወካይ ስም: <span id="v_repName4"></span><br>ፊርማ: ___________<br>ቀን: ___________</div>
           </div>
-          <div class="witness-line" style="margin-top:12px;">የምስክሮች ሙሉ ስም &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="v_sigWord">ፈርማ</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ቀን</div>
-          <div class="witness-line">1. ______________________ &nbsp; ____________ &nbsp; ____________</div>
-          <div class="witness-line">2. ______________________ &nbsp; ____________ &nbsp; ____________</div>
+          <div class="witness-grid-row" style="margin-top:12px; font-weight:700;">
+            <span>የምስክሮች ሙሉ ስም</span>
+            <span><span class="v_sigWord">ፈርማ</span></span>
+            <span>ቀን</span>
+          </div>
+          <div class="witness-grid-row">
+            <span>1. ______________________</span>
+            <span>____________</span>
+            <span>____________</span>
+          </div>
+          <div class="witness-grid-row">
+            <span>2. ______________________</span>
+            <span>____________</span>
+            <span>____________</span>
+          </div>
         </div>
         <div class="digaf-footer">
           <div class="digaf-footer-left"><div>+251 112 787 390</div><div>+251 112 782 252</div><div>www.digaf.et</div></div>
@@ -668,9 +736,21 @@
             <div class="party-col"><strong>ስለ ተበዳሪ</strong><br>ስም: <span id="v_borrower6"></span><br>ፊርማ: ___________<br>ቀን: ___________</div>
             <div class="party-col"><strong>ስለ አስያዥ</strong><br>ስም: <span id="v_pledgor6"></span><br>ፊርማ: ___________<br>ቀን: ___________</div>
           </div>
-          <div class="witness-line" style="margin-top:18px;">ይህ የመያዣ ውል ሲፈጸም የነበሩ ምስክሮች</div>
-          <div class="witness-line">አቶ/ወ/ሮ _____________________ &nbsp; ፊርማ ______________ &nbsp; አድራሻ ______________ &nbsp; ወረዳ ________ &nbsp; የቤት/ቁ ________</div>
-          <div class="witness-line">አቶ/ወ/ሮ _____________________ &nbsp; ፊርማ ______________ &nbsp; አድራሻ ______________ &nbsp; ወረዳ ________ &nbsp; የቤት/ቁ ________</div>
+          <div class="witness-line" style="margin-top:18px; font-weight:700;">ይህ የመያዣ ውል ሲፈጸም የነበሩ ምስክሮች</div>
+          <div class="witness-grid-row">
+            <span>1. አቶ/ወ/ሮ ___________________</span>
+            <span>ፊርማ ____________</span>
+            <span>አድራሻ ____________</span>
+            <span>ወረዳ ______</span>
+            <span>ቤ/ቁ ______</span>
+          </div>
+          <div class="witness-grid-row">
+            <span>2. አቶ/ወ/ሮ ___________________</span>
+            <span>ፊርማ ____________</span>
+            <span>አድራሻ ____________</span>
+            <span>ወረዳ ______</span>
+            <span>ቤ/ቁ ______</span>
+          </div>
         </div>
         <div class="digaf-footer">
           <div class="digaf-footer-left"><div>+251 112 787 390</div><div>+251 112 782 252</div><div>www.digaf.et</div></div>
@@ -970,3 +1050,10 @@
   </script>
 </body>
 </html>
+'''
+
+out_path = "digaf-loan-app-v2.html"
+with open(out_path, "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Wrote", out_path, os.path.getsize(out_path), "bytes")
