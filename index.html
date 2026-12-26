@@ -1,6 +1,55 @@
 html = """<!DOCTYPE html>
 <html lang="am">
-<head>
+<head><!-- ... existing code ... -->
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      height: auto;
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .a4-content {
+      padding: 10mm 16mm 8mm 16mm;
+      flex: 1 0 auto;
+    }
+    @media print {
+<!-- ... existing code ... -->
+          <div class="a4-content space-y-2.5 text-[12px] leading-[1.45]">
+            ${renderDigafHeader(oBranch, "የብድር ጥያቄ ማመልከቻ")}
+<!-- ... existing code ... -->
+          <div class="a4-content space-y-2.5 text-[12px] leading-[1.45]">
+            ${renderDigafHeader(oBranch, "")}
+            <h3 class="text-center text-sm font-extrabold underline text-[#5a32a3] pb-0.5">${esc(prod.contractTitle)}</h3>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-1 text-[12px]">
+<!-- ... existing code ... -->
+          <div class="a4-content space-y-2.5 text-[12px] leading-[1.45]">
+            ${renderDigafHeader(oBranch, "")}
+            <h3 class="text-center text-sm font-extrabold underline text-[#5a32a3]">${esc(prod.contractTitle)} — የውል ማጠቃለያና ፊርማ</h3>
+<!-- ... existing code ... -->
+            <div class="grid grid-cols-2 gap-5 pt-4 text-[12px]">
+<!-- ... existing code ... -->
+            <div class="pt-3 border-t border-slate-200 text-[12px] space-y-1.5">
+<!-- ... existing code ... -->
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 space-y-1 text-[12px]">
+          <p><b>የዋስትና ዉል</b> ይህ የብድር ዉል በዋስትና ሰጪዎች አቶ/ው/ሮ/ሪት <b>${esc(gFullName)}</b></p>
+          <p><b>አድራሻ፡</b> ክልል ${esc(gRegion)} ክ/ከተማ/ዞን ${esc(gSubCity)} ወረዳ ${esc(gWoreda)} ቀበሌ ${esc(gKebele)} የቤ/ቁ ${esc(gHouseNo)}</p>
+          <p><b>ስልክ ቁጥር</b> ${esc(gPhone)} &nbsp;&nbsp;|&nbsp;&nbsp; <b>የመታወቂያ/ቁጥር</b> ${esc(gIdNo)}</p>
+          <p><b>የመስሪያ ቤት ስም</b> ${esc(gEmployer)} &nbsp;&nbsp; <b>ቅርንጫፍ</b> ${esc(gEmployerBranch)}</p>
+        </div>
+        <div class="space-y-2 text-[12px] leading-[1.45]">
+<!-- ... existing code ... -->
+        <div class="grid grid-cols-2 gap-5 pt-4 text-[12px]">
+<!-- ... existing code ... -->
+        <div class="pt-3 text-[12px] space-y-1.5">
+<!-- ... existing code ... -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Digaf Micro Credit - Loan Forms</title>
