@@ -99,7 +99,7 @@ textarea{min-height:60px;resize:vertical}
 .checkrow{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;margin-top:10px}
 .checkrow input{width:auto}
 
-/* Exact Word A4 Sheets matching DIGAF_*_2.docx */
+/* Verbatim court/Word A4 sheets */
 #document{
   display:flex;
   flex-direction:column;
@@ -108,7 +108,6 @@ textarea{min-height:60px;resize:vertical}
   background:transparent;
   padding:0;
 }
-
 .word-page{
   position:relative;
   width:210mm;
@@ -122,10 +121,9 @@ textarea{min-height:60px;resize:vertical}
   overflow:hidden;
   display:block;
   font-family:"Abyssinica SIL","Noto Sans Ethiopic","Times New Roman",serif;
-  font-size:11.4pt;
-  line-height:1.48;
+  font-size:11.2pt;
+  line-height:1.45;
 }
-
 .digaf-header{
   width:100%;
   padding:8px 15mm 4px 15mm;
@@ -147,47 +145,24 @@ textarea{min-height:60px;resize:vertical}
   display:block;
   padding:3mm 15mm 25mm 15mm;
 }
-
-.doc-heading{
+.verbatim-text{
+  margin:0;
+  white-space:pre-wrap;
+  word-break:break-word;
+  font-family:"Abyssinica SIL","Noto Sans Ethiopic","Times New Roman",serif;
+  font-size:10.3pt;
+  line-height:1.38;
+  color:#000;
+}
+.sched-heading{
   text-align:center;
   font-weight:700;
-  font-size:13pt;
-  margin:5px 0 5px;
-  color:var(--digaf-purple-deep);
-  text-decoration:underline;
-  text-decoration-color:var(--digaf-purple-soft);
-  text-underline-offset:3px;
-  break-after:avoid;
-  page-break-after:avoid;
+  font-size:12pt;
+  margin:4px 0 6px;
 }
-
-.page-body p{
-  margin:0 0 4.5px;
-  text-align:justify;
-  white-space:normal;
-  break-inside:avoid;
-  page-break-inside:avoid;
-}
-
-.kv-table{width:100%;border-collapse:collapse;margin:2px 0 5px;font-size:11pt}
-.kv-table td{padding:1.5px 4px 1.5px 0;vertical-align:top}
-.kv-table td.lbl{width:46%;font-weight:700;color:#1b122b}
-
-.sig-p1{margin-top:12px;text-align:right;line-height:1.8;break-inside:avoid}
-.sig-p1 .sig-row{display:flex;justify-content:flex-end;gap:28px;margin-top:6px}
-
-.party-table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:10.6pt;break-inside:avoid}
-.party-table th{text-align:left;color:var(--digaf-purple-deep);border-bottom:1px solid #cbb9ee;padding:3px 6px 3px 0}
-.party-table td{padding:2px 6px 2px 0;vertical-align:top}
-
-.witness-table{width:100%;border-collapse:collapse;margin:6px 0;font-size:10.2pt;break-inside:avoid}
-.witness-table th{text-align:left;color:var(--digaf-purple-deep);border-bottom:1px solid #cbb9ee;padding:2px 6px 2px 0}
-.witness-table td{padding:3px 6px 3px 0;border-bottom:1px dashed #e2d8f5}
-
-.doc-table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:4px}
-.doc-table td,.doc-table th{border:1px solid #cbb9ee;padding:3.5px 6px;text-align:right}
+.doc-table{width:100%;border-collapse:collapse;font-size:9.3pt;margin-top:4px}
+.doc-table td,.doc-table th{border:1px solid #000;padding:3px 6px;text-align:right}
 .doc-table th:first-child,.doc-table td:first-child{text-align:left}
-.doc-table th{background:#efe8fb;color:var(--digaf-purple-deep)}
 
 .digaf-footer{
   position:absolute;
@@ -231,78 +206,24 @@ footer{color:var(--muted);text-align:center;font-size:11.5px;padding:14px}
 }
 
 @media print{
-  @page{
-    size:A4 portrait;
-    margin:0;
-  }
-  html,body{
-    width:210mm;
-    margin:0!important;
-    padding:0!important;
-    background:#fff!important;
-    color:#000!important;
-  }
-  header,.intro,.tabs,.no-print,footer,.entry-aside,.panel:not(.printable){
-    display:none!important;
-  }
-  main{
-    max-width:210mm!important;
-    width:210mm!important;
-    margin:0!important;
-    padding:0!important;
-  }
+  @page{size:A4 portrait;margin:0}
+  html,body{width:210mm;margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
+  header,.intro,.tabs,.no-print,footer,.entry-aside,.panel:not(.printable){display:none!important}
+  main{max-width:210mm!important;width:210mm!important;margin:0!important;padding:0!important}
   .layout{display:block!important}
-  .panel.printable{
-    display:block!important;
-    background:#fff!important;
-    color:#000!important;
-    border:0!important;
-    box-shadow:none!important;
-    padding:0!important;
-    margin:0!important;
-  }
-  #document{
-    display:block!important;
-    width:210mm!important;
-    margin:0!important;
-    padding:0!important;
-    gap:0!important;
-  }
+  .panel.printable{display:block!important;background:#fff!important;color:#000!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+  #document{display:block!important;width:210mm!important;margin:0!important;padding:0!important;gap:0!important}
   .word-page{
-    position:relative!important;
-    display:block!important;
-    width:210mm!important;
-    height:296.5mm!important;
-    min-height:296.5mm!important;
-    max-height:296.5mm!important;
-    margin:0!important;
-    border:0!important;
-    box-shadow:none!important;
-    overflow:hidden!important;
-    font-size:9.6pt!important;
-    line-height:1.26!important;
-    break-inside:avoid!important;
-    page-break-inside:avoid!important;
-    break-after:page!important;
-    page-break-after:always!important;
+    position:relative!important;display:block!important;width:210mm!important;height:296.5mm!important;
+    min-height:296.5mm!important;max-height:296.5mm!important;margin:0!important;border:0!important;
+    box-shadow:none!important;overflow:hidden!important;break-inside:avoid!important;page-break-inside:avoid!important;
+    break-after:page!important;page-break-after:always!important;
   }
-  .word-page:last-of-type{
-    break-after:auto!important;
-    page-break-after:auto!important;
-  }
+  .word-page:last-of-type{break-after:auto!important;page-break-after:auto!important}
   .digaf-header{padding:4px 13mm 2px 13mm!important}
   .page-body{display:block!important;padding:2.5mm 13mm 25mm 13mm!important}
-  .digaf-footer{
-    position:absolute!important;
-    left:0!important;
-    right:0!important;
-    bottom:0!important;
-    width:100%!important;
-    height:21mm!important;
-    padding:3mm 13mm!important;
-  }
-  .kv-table,.party-table,.witness-table{font-size:9.1pt!important}
-  .doc-heading{font-size:11.2pt!important;margin:3px 0 4px!important}
+  .verbatim-text{font-size:8.65pt!important;line-height:1.22!important}
+  .digaf-footer{position:absolute!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:21mm!important;padding:3mm 13mm!important}
   .doc-table{font-size:8.2pt!important}
   .doc-table td,.doc-table th{padding:2px 4px!important}
 }
@@ -314,10 +235,10 @@ footer{color:var(--muted);text-align:center;font-size:11.5px;padding:14px}
     <div class="digaf-bars" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
     <div><h1>ድጋፍ የብድር ዴስክ</h1><p>ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ · የብድር ማመልከቻ፣ ስሌት እና ውል (A4)</p></div>
   </div>
-  <div class="tag">አማርኛ · ህትመት ዝግጁ (A4)</div>
+  <div class="tag">ቃል በቃል · ህትመት ዝግጁ (A4)</div>
 </header>
 <main>
-<p class="intro">የደንበኛ መረጃዎችን በአማርኛ ይሙሉ፤ ስሌቱ በራስ-ሰር ይሰላል፤ የህትመት ገጾች በዋናው የድጋፍ Word ሰነዶች ቅርጽ እና ሐምራዊ ገጽታ ይዘጋጃሉ።</p>
+<p class="intro">የውል ቃላት እና አቀማመጥ ሳይቀየሩ በዋናው የWord ሰነድ መልክ ይቀርባሉ (ተጨማሪ ሰንጠረዥ በውሎቹ ውስጥ አይታከልም፤ የክፍያ ሰንጠረዥ በተለየ ገጽ ብቻ)።</p>
 <div class="tabs no-print">
   <button class="tab active" data-tab="entry">1. መረጃ ማስገቢያ</button>
   <button class="tab" data-tab="calc">2. የብድር ስሌት</button>
@@ -487,6 +408,7 @@ function calculate(){
 function productName(){return val('product')==='collateral'?'ሙያ ኮላተራል':val('product')==='minda'?'ምንዳ 365':'ሙያ 365';}
 function agreementTitle(){return val('product')==='minda'?'የደሞዝ ጥሪት ብድር ውል':'የንግድ ማስፋፊያ ብድር ውል';}
 function dateText(id){const v=val(id);if(!v)return '[ቀን/ወር/ዓ.ም]';const d=new Date(v+'T00:00:00');return d.toLocaleDateString('en-GB');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
 function wrapWordPage(bodyHtml, branch){
   return `<section class="word-page">
@@ -497,7 +419,7 @@ function wrapWordPage(bodyHtml, branch){
       </div>
       <div class="digaf-header-right">
         <div class="digaf-header-title-en">Digaf Microcredit Provider S.C</div>
-        <div class="digaf-header-title-am">ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ · ${branch||'ድሬዳዋ'} ቅርንጫፍ</div>
+        <div class="digaf-header-title-am">ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ · ${esc(branch||'ድሬዳዋ')} ቅርንጫፍ</div>
         <div class="digaf-header-rule"></div>
       </div>
     </div>
@@ -527,110 +449,130 @@ function renderDocument(){
   const phone=val('phone')||'[ስልክ ቁጥር]', tin=val('tin')||'[ቲን ቁጥር]', idno=val('idno')||'[መታወቂያ/ፋይዳ ቁጥር]';
   const guarantor=val('pledger')||'[የዋስትና ሰጪ ሙሉ ስም]';
   const owner=val('assetOwner')||guarantor;
+  const officer=val('officer')||'[ተወካይ ስም]';
+  const loanOfficer=val('loanOfficer')||'ደረጀ ሰለሞን';
+  const w1=val('witness1')||'______________________';
+  const w2=val('witness2')||'______________________';
+  const bank=val('bank')||'ኢትዮጵያ ንግድ ባንክ';
+  const account=val('account')||'1000XXXXXXXXX';
 
-  const p1=`<p>ቀን፣ ${date}</p>
-  <p>ለድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ ${branch} ቅርንጫፍ</p>
-  <div class="doc-heading">የብድር ጥያቄ ማመልከቻ</div>
-  <table class="kv-table">
-    <tr><td class="lbl">ሙሉ ስም:</td><td>${borrower}</td></tr>
-    <tr><td class="lbl">አድራሻ፣</td><td>${region} ክፍለ ከተማ ወረዳ ${woreda} ቀበሌ ${kebele}</td></tr>
-    <tr><td class="lbl">የቤት ቁጥር / ስልክ ቁጥር</td><td>${house} &nbsp;&nbsp;&nbsp; ${phone}</td></tr>
-    <tr><td class="lbl">የተጠየቀው ብድር መጠን በአሀዝ</td><td><b>${money(r.P)}</b> ብር</td></tr>
-    <tr><td class="lbl">የብድር አይነት</td><td><b>${p}</b></td></tr>
-    <tr><td class="lbl">የብድር የቆይታ ጊዜ(በወራት)</td><td><b>${r.n}</b></td></tr>
-    <tr><td class="lbl">የቀረበዉ የዋስትና ዓይነት</td><td>${sec}</td></tr>
-    <tr><td class="lbl">ከዚህ በፊት የተወሰደ ብድር ካለ ይጠቀስ</td><td>${val('previous')||'የለም'}</td></tr>
-    <tr><td class="lbl">የታደሰ የቀበሌ መታወቂያ/መንጃ ፈቃድ/ፓስፖርት/ፋይዳ የ</td><td>${idno}</td></tr>
-  </table>
-  <p>ከላይ የተጠቀሰውን የብድር መጠን እና፣ ያቀረብኩት የብድር ዋስትና ማስረጃ ትክክል መሆኑን እያረጋግጥኩ ባቀረብኩት የብድር ማስረጃ መሠረት የጠየኩት የብድር መጠን እንዲፈቀድልኝ እጠይቃለሁ፡፡</p>
-  <div class="sig-p1">
-    <div>ከሰላምታ ጋር!!</div>
-    <div class="sig-row"><span>ስም: ${borrower}</span><span>ፊርማ: ___________</span></div>
-  </div>`;
+  const p1Text =
+`ቀን፣ ${date}
+ለድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ ${branch} ቅርንጫፍ
 
-  const feeClause=collateral
+                        የብድር ጥያቄ ማመልከቻ
+
+ሙሉ ስም: ${borrower}
+አድራሻ፣ ${region} ክፍለ ከተማ ወረዳ ${woreda} ቀበሌ ${kebele}
+የቤት ቁጥር / ስልክ ቁጥር  ${house}        ${phone}
+የተጠየቀው ብድር መጠን በአሀዝ  ${money(r.P)} ብር
+የብድር አይነት  ${p}
+የብድር የቆይታ ጊዜ(በወራት)  ${r.n}
+የቀረበዉ የዋስትና ዓይነት  ${sec}
+ከዚህ በፊት የተወሰደ ብድር ካለ ይጠቀስ  ${val('previous')||'የለም'}
+የታደሰ የቀበሌ መታወቂያ/መንጃ ፈቃድ/ፓስፖርት/ፋይዳ የ  ${idno}
+
+ከላይ የተጠቀሰውን የብድር መጠን እና፣ ያቀረብኩት የብድር ዋስትና ማስረጃ ትክክል መሆኑን እያረጋግጥኩ ባቀረብኩት የብድር ማስረጃ መሠረት የጠየኩት የብድር መጠን እንዲፈቀድልኝ እጠይቃለሁ፡፡
+
+                                        ከሰላምታ ጋር!!
+                                        ስም: ${borrower}    ፊርማ: ___________`;
+
+  const feeClause = collateral
     ? `የአገልግሎት ክፍያ ${num('service')}% ብር ${money(r.service)} ከአገልግሎት ክፍያ ላይ የሚታሰብ ${num('vat')}% ተ.እ.ታ ብር (${money(r.vat)}) የቴምብር ቀረጥ ${num('stampRate')}% ብር (${money(r.stamp)}) የአደጋ ስጋት ፈንድ ክፍያ ${num('disaster')}% ብር (${money(r.disaster)}) ጠቅላላ ብር ${money(r.fees)}`
     : `የአገልግሎት ክፍያ ${num('service')}% ብር ${money(r.service)} ከአገልግሎት ክፍያ ላይ የሚታሰብ ${num('vat')}% ተ.እ.ታ ብር (${money(r.vat)}) የብድር ኢንሹራንስ ${num('insurance')}% ብር (${money(r.insurance)}) የቴምብር ቀረጥ ብር ${money(r.stamp)} የአደጋ ስጋት ፈንድ ክፍያ ${num('disaster')}% ብር (${money(r.disaster)}) ጠቅላላ ብር ${money(r.fees)}`;
 
-  const p2=`<div class="doc-heading">${agreementTitle()}</div>
-  <p>አበዳሪ፡- ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ የ ${branch} ቅርንጫፍ ጽ/ቤት</p>
-  <p>አድራሻ፡ ክልል ${region} ክ/ከተማ ወረዳ ${woreda} ቀበሌ ${kebele} የቤ/ቁ ${house}</p>
-  <p>ተበዳሪ፡- ሙሉ ስም አቶ/ወ/ሮ/ሪት <b>${borrower}</b></p>
-  <p>አድራሻ፡ ክልል ${region} ክ/ከተማ/ዞን ${region} ወረዳ ${woreda} ቀበሌ ${kebele} የቤ/ቁ ${house} &nbsp; ስልክ ቁጥር ${phone} &nbsp; ቲን/ግብር መክፈያ/ቁጥር ${tin}</p>
-  <div class="doc-heading">የውል ስምምነት</div>
-  <p>1.1. ይህ የብድር ውል ስምምነት ዛሬ ${date} እ.አ.አ በ${branch} ቅ/ጽ/ቤት ውስጥ ተፈፅሟል፡፡</p>
-  <p>1.2. አበዳሪው ለተበዳሪው ብር <b>${money(r.P)}</b> ያበደረ ሲሆን ተበዳሪውም የተበደረውን ገንዘብ በ${r.n} ወር ክፍያ ሊያጠናቅቅ ተስማምቷል፡፡</p>
-  <p>1.3. ተበዳሪዉ በቅድሚያ ተቀናሽ የሚደረግ ${feeClause} ከዋናው የብድር ገንዘብ ላይ ተቀናሽ ተደርጎ እንዲገባ ተስማምቷል፡፡</p>
-  <p>1.4. እንዲሁም በየወሩ ከዋናው ብድር ጋር የሚመለስ በአመት በሚታሰብ ${num('rate')}% ወለድ በብር ${money(r.totalInterest)} ለአበዳሪው ተቋም ለመክፈል ተስማምቷል፡፡</p>
-  <p>1.5. ክፍያውም በቀን ${dateText('startdate')} እ.አ.አ ጀምሮ ለ${r.n} ወር በየወሩ በእኩል ክፍያ ብር <b>${money(r.pay)}</b> ሆኖ ጠቅላላ ብር ${money(r.totalPaid)} እዳው ሙሉ በሙሉ ተከፍሎ እስከሚጠናቀቅ ሳይቋረጥ ለአበዳሪው ተቋም ገቢ ያደርጋል::</p>
-  <p>1.6. ተበዳሪው ወርሃዊ ክፍያ መፈፀም ካለበት ቀን አምስት ቀን ካሳለፈ በዘገየዉ ክፍያ ላይ በየቀኑ በሚታሰብ በ${num('penalty')}% ቅጣት ሊከፍል ተስማምቷል፡፡</p>
-  <p>1.7. ከተበዳሪዉ የሚፈለገዉን ወርሃዊ ክፍያ ለተከታታይ ሁለት ወር ካልከፈለ የመጨረሻ ማስጠንቀቅያ በመስጠት በፍ/ብ/ሕ/ቁ አንቀፅ 2854 መሰረት ለብድር ውሉ የተያዘውን ዋስትና አበዳሪው ተቋም ሙሉ በሙሉ ንብረቱን በጨረታ የመሸጥ መብቱ የተጠበቀ ነዉ፡፡</p>
-  <p>1.8. ተበዳሪዉ ከላይ የተጠቀሰውን ተቀናሽ አድርጎ ቀሪዉ ብር ${money(r.net)} በ${val('bank')||'ኢትዮጵያ ንግድ ባንክ'} በ${val('account')||'1000XXXXXXXXX'} አካውንት ቁጥር ገቢ እንዲደረግለት ተስማምቷል፡፡</p>
-  <p>1.9. ደንበኛው ማንኛውንም ክፍያ ሲፈጽም የድርጅቱን የባንክ አካውንት ብቻ መጠቀም አለበት ነገር ግን ይህ ባይሆን በደንበኛው ስም የተመዘገበው ብድር እዳልተከፈለ ይያዛል፡፡</p>
-  <p>1.10. ይህ የብድር ውል በፍ/ብ/ሕ/ቁ 1731 እና 2005 መሰረት የጸና ዉል ነው፡፡</p>
-  <table class="party-table">
-    <tr><th>ስለ አበዳሪ / የአበዳሪው ተቋም</th><th>ስለ ተበዳሪ / የተበዳሪው</th></tr>
-    <tr><td>ተወካይ ስም: ${val('officer')||'[ተወካይ ስም]'}</td><td>ስም: ${borrower}</td></tr>
-    <tr><td>ፊርማ: ______________</td><td>ፊርማ: ______________</td></tr>
-    <tr><td>ቀን: ______________</td><td>ቀን: ______________</td></tr>
-  </table>
-  <p>እማኞች፡- እኛ ስማችን ከዚህ በታች የተገለፀው እማኞች ይህ የብድር ውል ስምምነት በአበዳሪውና በተበዳሪው መካከል በትክክል መፈፀሙን ያየንና የሰማን መሆናችንን በፊርማችን እናረጋግጣለን፡፡</p>
-  <p>የብድር መኮንን ስም: ${val('loanOfficer')||'ደረጀ ሰለሞን'} &nbsp;&nbsp; ፊርማ: __________ &nbsp;&nbsp; ቀን: __________</p>
-  <table class="witness-table">
-    <tr><th>የምስክሮች ሙሉ ስም</th><th>ፊርማ</th><th>ቀን</th></tr>
-    <tr><td>1. ${val('witness1')||'______________________'}</td><td>____________</td><td>____________</td></tr>
-    <tr><td>2. ${val('witness2')||'______________________'}</td><td>____________</td><td>____________</td></tr>
-  </table>`;
+  const p2Text =
+`${agreementTitle()}
 
-  const p3=`<div class="doc-heading">የተበዳሪው ተያዥ — የዋስትና ዉል</div>
-  <p>ይህ የብድር ዉል በዋስትና ሰጪዎች አቶ/ው/ሮ/ሪት ${guarantor}</p>
-  <p>አድራሻ፡ ክልል ${region} ክ/ከተማ/ዞን ${region} ወረዳ ${woreda} ቀበሌ ${kebele} የቤ/ቁ ${house} &nbsp; ስልክ ቁጥር ${phone} &nbsp; የመታወቂያ/ቁጥር ${val('pledgerId')||'[መታወቂያ ቁጥር]'}</p>
-  <p>የመስሪያ ቤት ስም: ${val('pledgerOrg')||'[የመስሪያ ቤት ስም]'}</p>
-  <p>1.1. እኔ ሙሉ ስሜ አቶ/ወ/ሮ/ሪት ${guarantor} የተባልኩ በብድር ውሉ ላይ ለተጠቀሱት ተበዳሪ አቶ/ወ/ሮ/ሪት ${borrower} ከድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ በዚህ ውል ለተበደሩት የገንዘብ መጠን በፍላጎታችን ዋስ መሆናችንን ተስማምተን ፈርመናል፡፡</p>
-  <p>1.2. ተበዳሪው በዚህ ብድር ውል ላይ የተቀመጠውን ዋና ብድር ${money(r.P)} ብር እንዲሁም ቅጣትና ሌሎች ወጪዎችን በተጠቀሰው ሁኔታና ጊዜ አለመክፈሉን አበዳሪው ድርጅት ሲያሳውቀን ለመክፈል ተስማምተን ፈርመናል፡፡</p>
-  <p>1.3. ይህ የዋስትና ውል አበዳሪውና ተበዳሪው በገቡት የብድር ውል ስምምነት መሰረት ብድሩ በሙሉ ለአበዳሪው ተመላሽ እስከሚሆን ድረስ ሊነሳ ወይም ሊሰረዝ እንደማይችል ተገንዝበን ፈርመናል፡፡</p>
-  <table class="party-table">
-    <tr><th>የተያዥ (ዋስትና ሰጪ)</th><th>የአበዳሪው ተቋም</th></tr>
-    <tr><td>ስም: ${guarantor}</td><td>ተወካይ ስም: ${val('officer')||'[ተወካይ ስም]'}</td></tr>
-    <tr><td>ፊርማ: ______________</td><td>ፊርማ: ______________</td></tr>
-    <tr><td>ቀን: ______________</td><td>ቀን: ______________</td></tr>
-  </table>
-  <table class="witness-table">
-    <tr><th>የምስክሮች ሙሉ ስም</th><th>ፊርማ</th><th>ቀን</th></tr>
-    <tr><td>1. ${val('witness1')||'______________________'}</td><td>____________</td><td>____________</td></tr>
-    <tr><td>2. ${val('witness2')||'______________________'}</td><td>____________</td><td>____________</td></tr>
-  </table>`;
+አበዳሪ፡- ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ የ ${branch} ቅርንጫፍ ጽ/ቤት
+አድራሻ፡ ክልል ${region} ክ/ከተማ ወረዳ ${woreda} ቀበሌ ${kebele} የቤ/ቁ ${house}
+ተበዳሪ፡- ሙሉ ስም አቶ/ወ/ሮ/ሪት ${borrower}
+አድራሻ፡ ክልል ${region} ክ/ከተማ/ዞን ${region} ወረዳ ${woreda} ቀበሌ ${kebele} የቤ/ቁ ${house}   ስልክ ቁጥር ${phone}   ቲን/ግብር መክፈያ/ቁጥር ${tin}
 
-  let pages=[wrapWordPage(p1,branch),wrapWordPage(p2,branch),wrapWordPage(p3,branch)];
+                        የውል ስምምነት
+
+1.1. ይህ የብድር ውል ስምምነት ዛሬ ${date} እ.አ.አ በ${branch} ቅ/ጽ/ቤት ውስጥ ተፈፅሟል፡፡
+1.2. አበዳሪው ለተበዳሪው ብር ${money(r.P)} ያበደረ ሲሆን ተበዳሪውም የተበደረውን ገንዘብ በ${r.n} ወር ክፍያ ሊያጠናቅቅ ተስማምቷል፡፡
+1.3. ተበዳሪዉ በቅድሚያ ተቀናሽ የሚደረግ ${feeClause} ከዋናው የብድር ገንዘብ ላይ ተቀናሽ ተደርጎ እንዲገባ ተስማምቷል፡፡
+1.4. እንዲሁም በየወሩ ከዋናው ብድር ጋር የሚመለስ በአመት በሚታሰብ ${num('rate')}% ወለድ በብር ${money(r.totalInterest)} ለአበዳሪው ተቋም ለመክፈል ተስማምቷል፡፡
+1.5. ክፍያውም በቀን ${dateText('startdate')} እ.አ.አ ጀምሮ ለ${r.n} ወር በየወሩ በእኩል ክፍያ ብር ${money(r.pay)} ሆኖ ጠቅላላ ብር ${money(r.totalPaid)} እዳው ሙሉ በሙሉ ተከፍሎ እስከሚጠናቀቅ ሳይቋረጥ ለአበዳሪው ተቋም ገቢ ያደርጋል::
+1.6. ተበዳሪው ወርሃዊ ክፍያ መፈፀም ካለበት ቀን አምስት ቀን ካሳለፈ በዘገየዉ ክፍያ ላይ በየቀኑ በሚታሰብ በ${num('penalty')}% ቅጣት ሊከፍል ተስማምቷል፡፡
+1.7. ከተበዳሪዉ የሚፈለገዉን ወርሃዊ ክፍያ ለተከታታይ ሁለት ወር ካልከፈለ የመጨረሻ ማስጠንቀቅያ በመስጠት በፍ/ብ/ሕ/ቁ አንቀፅ 2854 መሰረት ለብድር ውሉ የተያዘውን ዋስትና አበዳሪው ተቋም ሙሉ በሙሉ ንብረቱን በጨረታ የመሸጥ መብቱ የተጠበቀ ነዉ፡፡
+1.8. ተበዳሪዉ ከላይ የተጠቀሰውን ተቀናሽ አድርጎ ቀሪዉ ብር ${money(r.net)} በ${bank} በ${account} አካውንት ቁጥር ገቢ እንዲደረግለት ተስማምቷል፡፡
+1.9. ደንበኛው ማንኛውንም ክፍያ ሲፈጽም የድርጅቱን የባንክ አካውንት ብቻ መጠቀም አለበት ነገር ግን ይህ ባይሆን በደንበኛው ስም የተመዘገበው ብድር እዳልተከፈለ ይያዛል፡፡
+1.10. ይህ የብድር ውል በፍ/ብ/ሕ/ቁ 1731 እና 2005 መሰረት የጸና ዉል ነው፡፡
+
+ስለ አበዳሪ / የአበዳሪው ተቋም                  ስለ ተበዳሪ / የተበዳሪው
+ተወካይ ስም: ${officer}                   ስም: ${borrower}
+ፊርማ: ______________                      ፊርማ: ______________
+ቀን: ______________                        ቀን: ______________
+
+እማኞች፡- እኛ ስማችን ከዚህ በታች የተገለፀው እማኞች ይህ የብድር ውል ስምምነት በአበዳሪውና በተበዳሪው መካከል በትክክል መፈፀሙን ያየንና የሰማን መሆናችንን በፊርማችን እናረጋግጣለን፡፡
+የብድር መኮንን ስም: ${loanOfficer}    ፊርማ: __________    ቀን: __________
+
+የምስክሮች ሙሉ ስም          ፊርማ           ቀን
+1. ${w1}         ____________     ____________
+2. ${w2}         ____________     ____________`;
+
+  const p3Text =
+`የተበዳሪው ተያዥ — የዋስትና ዉል
+
+ይህ የብድር ዉል በዋስትና ሰጪዎች አቶ/ው/ሮ/ሪት ${guarantor}
+አድራሻ፡ ክልል ${region} ክ/ከተማ/ዞን ${region} ወረዳ ${woreda} ቀበሌ ${kebele} የቤ/ቁ ${house}   ስልክ ቁጥር ${phone}   የመታወቂያ/ቁጥር ${val('pledgerId')||'[መታወቂያ ቁጥር]'}
+የመስሪያ ቤት ስም: ${val('pledgerOrg')||'[የመስሪያ ቤት ስም]'}
+
+1.1. እኔ ሙሉ ስሜ አቶ/ወ/ሮ/ሪት ${guarantor} የተባልኩ በብድር ውሉ ላይ ለተጠቀሱት ተበዳሪ አቶ/ወ/ሮ/ሪት ${borrower} ከድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ በዚህ ውል ለተበደሩት የገንዘብ መጠን በፍላጎታችን ዋስ መሆናችንን ተስማምተን ፈርመናል፡፡
+1.2. ተበዳሪው በዚህ ብድር ውል ላይ የተቀመጠውን ዋና ብድር ${money(r.P)} ብር እንዲሁም ቅጣትና ሌሎች ወጪዎችን በተጠቀሰው ሁኔታና ጊዜ አለመክፈሉን አበዳሪው ድርጅት ሲያሳውቀን ለመክፈል ተስማምተን ፈርመናል፡፡
+1.3. ይህ የዋስትና ውል አበዳሪውና ተበዳሪው በገቡት የብድር ውል ስምምነት መሰረት ብድሩ በሙሉ ለአበዳሪው ተመላሽ እስከሚሆን ድረስ ሊነሳ ወይም ሊሰረዝ እንደማይችል ተገንዝበን ፈርመናል፡፡
+
+የተያዥ (ዋስትና ሰጪ)                       የአበዳሪው ተቋም
+ስም: ${guarantor}                           ተወካይ ስም: ${officer}
+ፊርማ: ______________                       ፊርማ: ______________
+ቀን: ______________                         ቀን: ______________
+
+የምስክሮች ሙሉ ስም          ፊርማ           ቀን
+1. ${w1}         ____________     ____________
+2. ${w2}         ____________     ____________`;
+
+  let pages=[
+    wrapWordPage(`<pre class="verbatim-text">${esc(p1Text)}</pre>`,branch),
+    wrapWordPage(`<pre class="verbatim-text">${esc(p2Text)}</pre>`,branch),
+    wrapWordPage(`<pre class="verbatim-text">${esc(p3Text)}</pre>`,branch)
+  ];
 
   if(collateral){
-    const p4=`<div class="doc-heading">${immovable?'የማይንቀሳቀስ ንብረት መያዣ ውል ስምምነት':'የመኪና መያዣ ውል ስምምነት'}</div>
-    <p>አበዳሪ፡- ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ የ ${branch} ቅርንጫፍ ጽ/ቤት &nbsp; አድራሻ፡ ክልል ${region} ክ/ከተማ ${region} ወረዳ ${woreda} የቤ/ቁ ${house}</p>
-    <p>ተበዳሪ፡- ሙሉ ስም አቶ/ወ/ሮ/ሪት ${borrower} &nbsp; አድራሻ፡ ${region} ወረዳ ${woreda} ቀበሌ ${kebele} የቤ/ቁ ${house} &nbsp; ስልክ ${phone} &nbsp; ቲን ${tin}</p>
-    <p>አስያዥ፡- ሙሉ ስም አቶ/ወ/ሮ/ት ${owner} &nbsp; አድራሻ፡ ${val('pledgerAddress')||region} &nbsp; ስልክ ${val('pledgerPhone')||phone} &nbsp; ቲን ${tin}</p>
-    <p>የውሉ ዝርዝር መግለጫ፡- አበዳሪ ለተበዳሪ በዛሬው ቀን ${date} እ.አ.አ ብር ${money(r.P)} አበድሯቸዋል፡፡ የብድር ገንዘቡን በ${val('bank')||'ኢትዮጵያ ንግድ ባንክ'} በ${val('account')||'1000XXXXXXXXX'} አካውንት ቁጥር ገቢ መደረጉን ተዋዋዮች አረጋግጠዋል፡፡</p>
-    <p>${immovable
+    const assetClause = immovable
       ? `በ${owner} ስም ተመዝግቦ የሚገኘውን እና በ${branch} ከተማ ${kebele} ቀበሌ የካርታ ምዝገባ ቁጥር ${val('assetPlate')||'[ካርታ ቁጥር]'} የተሰጠበት ቀን ${val('assetEngine')||'[ቀን]'} የቦታው ስፋት ${val('assetChassis')||'[ካ.ሜ]'} ካሬ ሜትር የሆነውን ንብረት በፍ/ብሔር ሕግ ቁጥር 3045 ፤ 3041 መሰረት በዋስትና ለመያዝ ተዋዋዮች ተስማምተዋል፡፡`
-      : `በ${owner} ስም ተመዝግቦ የሚገኘውን እና የተሽከርካሪው ዓይነት ${val('assetType')||'[ዓይነት]'} ሞዴል ${val('assetModel')||'[ሞዴል]'} የሻንሲ ቁጥር ${val('assetChassis')||'[ሻንሲ]'} የሞተር ቁጥር ${val('assetEngine')||'[ሞተር]'} የሰሌዳ ቁጥር ${val('assetPlate')||'[ሰሌዳ]'} የሆነውን ተሽከርካሪ በፍ/ብሔር ሕግ ቁጥር 2825 ፤ 2829 መሰረት በዋስትና ለመያዝ ተዋዋዮች ተስማምተዋል፡፡`
-    }</p>
-    <p>ተጨማሪ መግለጫ፡ ${val('assetNotes')||'____________________________'}</p>
-    <table class="party-table">
-      <tr><th>ስለ አበዳሪ</th><th>ስለ ተበዳሪ</th><th>ስለ አስያዥ</th></tr>
-      <tr><td>ስም: ${val('officer')||'[ተወካይ ስም]'}</td><td>ስም: ${borrower}</td><td>ስም: ${owner}</td></tr>
-      <tr><td>ፊርማ: ___________</td><td>ፊርማ: ___________</td><td>ፊርማ: ___________</td></tr>
-      <tr><td>ቀን: ___________</td><td>ቀን: ___________</td><td>ቀን: ___________</td></tr>
-    </table>
-    <p>ይህ የመያዣ ውል ሲፈጸም የነበሩ ምስክሮች</p>
-    <p>1. ${val('witness1')||'__________________'} &nbsp; ፊርማ: _________ &nbsp; አድራሻ: ________ &nbsp; ወረዳ: ____ &nbsp; የቤት/ቁ: ____</p>
-    <p>2. ${val('witness2')||'__________________'} &nbsp; ፊርማ: _________ &nbsp; አድራሻ: ________ &nbsp; ወረዳ: ____ &nbsp; የቤት/ቁ: ____</p>`;
-    pages.push(wrapWordPage(p4,branch));
+      : `በ${owner} ስም ተመዝግቦ የሚገኘውን እና የተሽከርካሪው ዓይነት ${val('assetType')||'[ዓይነት]'} ሞዴል ${val('assetModel')||'[ሞዴል]'} የሻንሲ ቁጥር ${val('assetChassis')||'[ሻንሲ]'} የሞተር ቁጥር ${val('assetEngine')||'[ሞተር]'} የሰሌዳ ቁጥር ${val('assetPlate')||'[ሰሌዳ]'} የሆነውን ተሽከርካሪ በፍ/ብሔር ሕግ ቁጥር 2825 ፤ 2829 መሰረት በዋስትና ለመያዝ ተዋዋዮች ተስማምተዋል፡፡`;
+
+    const p4Text =
+`${immovable?'የማይንቀሳቀስ ንብረት መያዣ ውል ስምምነት':'የመኪና መያዣ ውል ስምምነት'}
+
+አበዳሪ፡- ድጋፍ አነስተኛ ብድር አቅራቢ አ.ማ የ ${branch} ቅርንጫፍ ጽ/ቤት   አድራሻ፡ ክልል ${region} ክ/ከተማ ${region} ወረዳ ${woreda} የቤ/ቁ ${house}
+ተበዳሪ፡- ሙሉ ስም አቶ/ወ/ሮ/ሪት ${borrower}   አድራሻ፡ ${region} ወረዳ ${woreda} ቀበሌ ${kebele} የቤ/ቁ ${house}   ስልክ ${phone}   ቲን ${tin}
+አስያዥ፡- ሙሉ ስም አቶ/ወ/ሮ/ት ${owner}   አድራሻ፡ ${val('pledgerAddress')||region}   ስልክ ${val('pledgerPhone')||phone}   ቲን ${tin}
+
+የውሉ ዝርዝር መግለጫ፡- አበዳሪ ለተበዳሪ በዛሬው ቀን ${date} እ.አ.አ ብር ${money(r.P)} አበድሯቸዋል፡፡ የብድር ገንዘቡን በ${bank} በ${account} አካውንት ቁጥር ገቢ መደረጉን ተዋዋዮች አረጋግጠዋል፡፡
+${assetClause}
+ተጨማሪ መግለጫ፡ ${val('assetNotes')||'____________________________'}
+
+ስለ አበዳሪ                  ስለ ተበዳሪ                  ስለ አስያዥ
+ስም: ${officer}               ስም: ${borrower}               ስም: ${owner}
+ፊርማ: ___________            ፊርማ: ___________            ፊርማ: ___________
+ቀን: ___________              ቀን: ___________              ቀን: ___________
+
+ይህ የመያዣ ውል ሲፈጸም የነበሩ ምስክሮች
+1. ${w1}   ፊርማ: _________   አድራሻ: ________   ወረዳ: ____   የቤት/ቁ: ____
+2. ${w2}   ፊርማ: _________   አድራሻ: ________   ወረዳ: ____   የቤት/ቁ: ____`;
+
+    pages.push(wrapWordPage(`<pre class="verbatim-text">${esc(p4Text)}</pre>`,branch));
   }
 
   if($('includeSchedule').checked){
     const perPage=34;
     for(let i=0;i<r.rows.length;i+=perPage){
       const chunk=r.rows.slice(i,i+perPage);
-      const schedHtml=`<div class="doc-heading">የወርሃዊ ክፍያ ሰንጠረዥ ${r.rows.length>perPage?`(${Math.floor(i/perPage)+1})`:''}</div>
+      const schedHtml=`<div class="sched-heading">የወርሃዊ ክፍያ ሰንጠረዥ ${r.rows.length>perPage?`(${Math.floor(i/perPage)+1})`:''}</div>
       <table class="doc-table"><thead><tr><th>ወር</th><th>ዋና ብድር</th><th>ወለድ</th><th>ወርሃዊ ክፍያ</th><th>ቀሪ ብድር</th></tr></thead><tbody>${chunk.map(x=>`<tr><td>${x.i}</td><td>${money(x.principal)}</td><td>${money(x.interest)}</td><td>${money(x.pay)}</td><td>${money(x.balance)}</td></tr>`).join('')}</tbody></table>`;
       pages.push(wrapWordPage(schedHtml,branch));
     }
@@ -652,4 +594,4 @@ if(!$('rate').value)applyDefaults();else calculate();
 </body>
 </html>
 ''')
-print("Wrote Digaf_One_Loan_App-v4.html", os.path.getsize("Digaf_One_Loan_App-v4.html"))
+print("Updated verbatim Digaf_One_Loan_App-v4.html", os.path.getsize("Digaf_One_Loan_App-v4.html"))
